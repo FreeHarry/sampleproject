@@ -36,7 +36,7 @@ if not sys.stderr:
     ablib.logkit.init_sys_stderr_redirecting()
 
 # We must have the following import exactly at this point.
-from sampleproject.launcher import launch  # isort: skip
+from sampleproject.launcher import launch  # isort: skip # noqa: E402
 
 if __name__ == "__main__":
     launch()

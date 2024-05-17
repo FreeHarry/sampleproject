@@ -5,12 +5,16 @@
 
 """
 Initialize this package/project.
+
+Pay attention to have this metadata not in contradiction to the information
+within ``pyproject.toml``.
 """
 
 import sys
 from pathlib import Path
 
-from sampleproject.__metadata__ import *
+VERSION = "1.1.0"
+PKGNAME = "sampleproject"
 
 if hasattr(sys, "frozen"):
     INITFILE = Path(sys.executable).resolve()
@@ -29,7 +33,11 @@ except (OSError, ValueError):
     BUILD = ""
 
 # Combine metadata in one single map and provide it project wide.
-PKG_INFO.update(
+PKG_INFO = dict(
+    name=PKGNAME,
+    title="SampleProject",
+    version=VERSION,
+    brand="HCodeXX",
     build=BUILD,
     initfile=INITFILE,
     initdir=INITDIR,

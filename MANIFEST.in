@@ -1,7 +1,12 @@
 # Definition rules for additional files within this package
 
-# Info files
-include *.txt *.md
+include .gitattributes
+include .gitignore
+include *.txt *.md *.toml
+include MANIFEST.in
+include setup_nt.py
 
-# Data files
-recursive-include src/sampleproject/config *
+graft src/sampleproject/config
+graft tests
+
+global-exclude *.py[cod]
