@@ -1,0 +1,7 @@
+# Definition rules for additional files within this package
+
+# Info files
+include *.txt *.md
+
+# Data files
+recursive-include src/sampleproject/config *
