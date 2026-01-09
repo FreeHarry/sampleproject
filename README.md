@@ -1,8 +1,19 @@
 # SampleProject
+
 SampleProject is a ...
 
-## Requirements
-- ...
+## Changelog
 
-## Install
-- ...
+## Requirements
+
+## Installing
+
+## Documentation
+
+## Development
+
+### Code Styling
+
+### Versioning
+
+### Build

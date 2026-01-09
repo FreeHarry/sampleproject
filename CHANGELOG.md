@@ -1,4 +1,5 @@
 # Changelog
+
 All notable changes to the SampleProject will be documented in this file.
 
 ## [1.1] - Unreleased
