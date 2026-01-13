@@ -4,16 +4,16 @@ SampleProject is a ...
 
 ## Changelog
 
-## Requirements
-
 ## Installing
 
 ## Documentation
 
 ## Development
 
-### Code Styling
+### Requirements
 
-### Versioning
+### Project metadata and versioning
+
+### Code Styling
 
 ### Build
