@@ -66,4 +66,4 @@ fixable = ["I", "W605", "W291"]
 select = ["I", "E4", "E7", "E9", "F", "W605", "W291"]
 
 [tool.uv.sources]
-ablib = {path = "../var/ablib", editable = true}
+ablib = {path = "../ablib", editable = true}
