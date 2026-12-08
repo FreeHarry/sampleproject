@@ -4,9 +4,11 @@ include .gitattributes
 include .gitignore
 include *.txt *.md *.toml
 include MANIFEST.in
-include setup_nt.py
 
-graft src/sampleproject/config
+graft dev
+graft docs
+graft src/sampleproject/locale
+graft src/sampleproject/resources
 graft tests
 
 global-exclude *.py[cod]
