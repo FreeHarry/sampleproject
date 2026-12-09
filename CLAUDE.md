@@ -19,3 +19,5 @@
 5. New behaviour needs a test; `hypothesis` for pure functions with input ranges.
 6. Module boundaries changed → update `dev/SPEC.md`.
 7. Never weaken the gate: no new `noqa`, ignores or lower coverage.
+8. User-visible change → one line under `[Unreleased]` in `CHANGELOG.md`:
+   brief, sharp, explicit; extend a similar entry instead of adding one.

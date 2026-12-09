@@ -5,22 +5,19 @@ All notable changes to the SampleProject will be documented in this file.
 ## [Unreleased]
 
 ### Added
-- Quality gate, Claude hooks and skills, style guide.
+- Quality gate, Claude hooks, skills (incl. `align`), style guide, changelog rule.
 
 ### Changed
-- ...
+- Development files moved to `dev/`; `docs/` holds project docs only.
 
 ### Deprecated
-- ...
 
 ### Removed
 - ablib dependency and per-file copyright headers.
 
 ### Fixed
-- ...
 
 ### Security
-- ...
 
 ## [1.0] - 2000-01-01
 Initial release.
