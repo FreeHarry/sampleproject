@@ -16,8 +16,10 @@
 2. Metadata (name, version, author, license) only in `pyproject.toml`.
 3. Constants and config defaults defined once; import them, never copy.
 4. Dependencies only via `uv add`; ask first.
-5. New behaviour needs a test; `hypothesis` for pure functions with input ranges.
+5. New behaviour needs a test; `hypothesis` for pure functions with input
+   ranges.
 6. Module boundaries changed → update `dev/SPEC.md`.
 7. Never weaken the gate: no new `noqa`, ignores or lower coverage.
-8. User-visible change → one line under `[Unreleased]` in `CHANGELOG.md`:
-   brief, sharp, explicit; extend a similar entry instead of adding one.
+8. User-visible change → one line under `[Unreleased]` in `CHANGELOG.md`
+   (Keep a Changelog 1.1.0 sections): brief, sharp, explicit; extend a
+   similar entry instead of adding one.
