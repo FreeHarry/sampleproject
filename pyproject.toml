@@ -17,10 +17,7 @@ classifiers = [
   "Topic :: Utilities",
   "Programming Language :: Python",
 ]
-dependencies = [
-  "ablib",
-  "pywin32; sys_platform=='win32'",
-]
+dependencies = []
 keywords = ["keyword_1", "keyword_2"]
 license = "MIT"
 license-files = ["LICENSE.txt"]
@@ -39,6 +36,7 @@ dev = [
   "wheel",
   {include-group = "docs"},
   {include-group = "lint"},
+  {include-group = "test"},
 ]
 docs = [
   "furo",
@@ -49,6 +47,11 @@ docs = [
 ]
 lint = [
   "ruff",
+]
+test = [
+  "hypothesis",
+  "pytest",
+  "pytest-cov",
 ]
 
 [tool.setuptools]
@@ -62,11 +65,31 @@ line-length = 80
 show-fixes = true
 
 [tool.ruff.lint]
-fixable = ["I", "W605", "W291"]
-select = ["I", "E4", "E7", "E9", "F", "W605", "W291"]
+select = [
+    "B", "C4", "E", "F", "G", "I", "LOG", "PT", "RUF", "S", "SIM", "UP", "W"
+]
+
+[tool.ruff.lint.per-file-ignores]
+"dev/**" = ["S603", "S607"]
+"tests/**" = ["S101", "S603"]
+
+[tool.pytest.ini_options]
+addopts = "-q --strict-markers"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+patch = ["subprocess"]
+source = ["sampleproject"]
+
+[tool.coverage.report]
+exclude_also = ['if hasattr\(sys, "frozen"\):']
+fail_under = 85
+show_missing = true
+skip_covered = true
+
+[tool.ty.environment]
+python = ".venv"
 
 [tool.uv]
 preview-features = ["centralized-project-envs"]
-
-[tool.uv.sources]
-ablib = {path = "../ablib", editable = true}

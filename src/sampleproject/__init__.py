@@ -1,14 +1,4 @@
-# ============================================================================ #
-# Author and Copyright © Harald Hanöfner
-# MIT License
-# ============================================================================ #
-
-"""
-Initialize this package/project.
-
-Pay attention to have this metadata not in contradiction to the information
-within ``pyproject.toml``.
-"""
+"""Package constants; ``pyproject.toml`` is the single metadata source."""
 
 import importlib.metadata
 import sys
@@ -16,6 +6,8 @@ import tomllib
 from pathlib import Path
 
 PKGNAME = "sampleproject"
+TITLE = "SampleProject"
+BRAND = "HCodeXX"
 
 if hasattr(sys, "frozen"):
     INITFILE = Path(sys.executable).resolve()
@@ -28,40 +20,43 @@ else:
     PKGDIR = INITDIR.parent
     PROJDIR = PKGDIR.parent
 
-try:
-    BUILD = str(int(INITFILE.stat().st_mtime))
-except (OSError, ValueError):
-    BUILD = ""
+# ============================================================================ #
+# Version
 
-VERSION = None
-PYPROJECT_TOML = Path(PROJDIR, "pyproject.toml")
-if PYPROJECT_TOML.is_file(follow_symlinks=False):
-    # If we do develop on the package, means the 'pyproject.toml' does exists,
-    # obtain version directly from it.
+
+def read_version(projdir: Path) -> str:
+    """Return the version from ``pyproject.toml`` or the metadata.
+
+    :param projdir: Directory that may contain ``pyproject.toml``.
+    :raises LookupError: If neither source provides a version.
+    """
+    pyproject = projdir / "pyproject.toml"
+    if pyproject.is_file(follow_symlinks=False):
+        with pyproject.open("rb") as f:
+            version = tomllib.load(f).get("project", {}).get("version")
+        if version:
+            return version
     try:
-        with open(PYPROJECT_TOML, "rb") as f:
-            VERSION = tomllib.load(f)["project"]["version"]
-    except Exception:
-        pass
-if not VERSION:
-    # As fallback for all other situations, obtain version from metadata.
-    try:
-        # It can return 'None' for ill-defined metadata!
-        VERSION = importlib.metadata.version(PKGNAME)
+        version = importlib.metadata.version(PKGNAME)
     except importlib.metadata.PackageNotFoundError:
-        pass
-    if not VERSION:
-        raise AttributeError("Version info is inaccessible!")
+        version = None
+    if not version:  # metadata can return `None` if ill-defined
+        raise LookupError(f"No version found for {PKGNAME}.")
+    return version
 
-# Combine metadata in one single map and provide it project wide.
-PKG_INFO = dict(
-    name=PKGNAME,
-    title="SampleProject",
-    version=VERSION,
-    brand="HCodeXX",
-    build=BUILD,
-    initfile=INITFILE,
-    initdir=INITDIR,
-    pkgdir=PKGDIR,
-    projdir=PROJDIR,
-)
+
+VERSION = read_version(PROJDIR)
+BUILD = str(int(INITFILE.stat().st_mtime))
+
+# All metadata in one map, e.g. for about dialogs.
+PKG_INFO = {
+    "name": PKGNAME,
+    "title": TITLE,
+    "version": VERSION,
+    "brand": BRAND,
+    "build": BUILD,
+    "initfile": INITFILE,
+    "initdir": INITDIR,
+    "pkgdir": PKGDIR,
+    "projdir": PROJDIR,
+}

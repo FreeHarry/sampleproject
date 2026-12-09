@@ -24,3 +24,14 @@ docs/build/
 
 # Ruff cache
 .ruff_cache/
+
+# Test and type-check caches
+.coverage
+.hypothesis/
+.pytest_cache/
+
+# Agent session handoff
+/dev/handoff.md
+
+# Personal Claude overrides
+/.claude/settings.local.json

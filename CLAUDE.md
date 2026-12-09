@@ -1,0 +1,21 @@
+# CLAUDE.md
+
+@dev/STYLE.md
+@dev/SPEC.md
+
+## Commands
+
+- Setup: `uv sync`
+- Gate: `uv run dev/check.py` (`--fix` applies format/lint fixes)
+- Single test: `uv run pytest tests/test_x.py::test_y`
+- Bump: `uv version --bump patch|minor|major`
+
+## Rules
+
+1. The gate must pass before you report done.
+2. Metadata (name, version, author, license) only in `pyproject.toml`.
+3. Constants and config defaults defined once; import them, never copy.
+4. Dependencies only via `uv add`; ask first.
+5. New behaviour needs a test; `hypothesis` for pure functions with input ranges.
+6. Module boundaries changed → update `dev/SPEC.md`.
+7. Never weaken the gate: no new `noqa`, ignores or lower coverage.
