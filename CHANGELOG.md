@@ -19,7 +19,7 @@ All notable changes to this project will be documented in this file.
 
 ### Security
 
-## [1.0] - 2000-01-01
+## [0.1.0] - 2018-12-19
 Initial release.
 
 ---

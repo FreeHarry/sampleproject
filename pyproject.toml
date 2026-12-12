@@ -4,11 +4,11 @@ requires = ["setuptools"]
 
 [project]
 name = "sampleproject"
-version = "1.1.0"
+version = "0.1.0"
 description = "Description"
 authors = [{name = "Harald Hanöfner"}]
 classifiers = [
-  "Development Status :: 5 - Production/Stable",
+  "Development Status :: 4 - Beta",
   "Operating System :: Microsoft :: Windows",
   "Operating System :: POSIX",
   "Operating System :: MacOS",
