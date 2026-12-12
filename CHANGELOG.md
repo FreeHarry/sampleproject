@@ -4,20 +4,24 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-12
+
 ### Added
-- Quality gate, Claude hooks, skills (incl. `align`), style guide, changelog rule.
+- uv support with `uv.lock`; `uv sync` installs ruff and ty.
+- Quality gate (ruff, ty, pytest, coverage ≥ 85 %) and pre-commit hook.
+- Claude hooks and skills (`align`, `handoff`, `release`, `spec`); release
+  supports pre-releases and annotated tags.
+- Style guide, spec skeleton and project rules for agentic coding.
 
 ### Changed
-- Development files moved to `dev/`; `docs/` holds project docs only.
-
-### Deprecated
+- Development files moved to `dev/`; `doc/` renamed to `docs/`.
+- Stricter ruff rules; text I/O always passes `encoding=`.
 
 ### Removed
-- ablib dependency and per-file copyright headers.
-
-### Fixed
+- ablib and pywin32 dependencies; per-file copyright headers.
 
 ### Security
+- Internal data anonymized; `.env` and `*.pem` files ignored by git.
 
 ## [0.1.0] - 2018-12-19
 Initial release.
