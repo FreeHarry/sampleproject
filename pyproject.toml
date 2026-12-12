@@ -47,6 +47,7 @@ docs = [
 ]
 lint = [
   "ruff",
+  "ty",
 ]
 test = [
   "hypothesis",
@@ -66,7 +67,8 @@ show-fixes = true
 
 [tool.ruff.lint]
 select = [
-    "B", "C4", "E", "F", "G", "I", "LOG", "PT", "RUF", "S", "SIM", "UP", "W"
+    "A004", "A005", "B", "C4", "E", "F", "G", "I", "LOG",
+    "PGH", "PT", "RUF", "S", "SIM", "UP", "W",
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -92,4 +94,5 @@ skip_covered = true
 python = ".venv"
 
 [tool.uv]
+required-version = ">=0.13"
 preview-features = ["centralized-project-envs"]

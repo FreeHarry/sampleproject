@@ -14,7 +14,7 @@ Project documentation belongs in `docs/`, development files in `dev/`.
 
 ### Requirements
 
-[uv](https://docs.astral.sh/uv/), plus `ruff` and `ty` on the `PATH`.
+[uv](https://docs.astral.sh/uv/); `uv sync` installs the dev tools.
 
 ```shell
 uv sync
