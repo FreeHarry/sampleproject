@@ -4,7 +4,8 @@ Rules ruff and ty cannot enforce. Line length 80 (ruff).
 
 ## Module
 
-1. Order: docstring → imports → `logger` → constants → `# ====… #` → code.
+1. Order: docstring → imports → `logger` → constants → `# ====… #` →
+   exceptions → code grouped by topic, defined before use.
 2. No copyright or license header. Metadata lives only in `pyproject.toml`.
 3. Separate sections with `# ` + 76 `=` + ` #`, then a one-line title.
 4. Logger: `logger = logging.getLogger(__name__)`. Configure logging only at
@@ -77,6 +78,7 @@ Rules ruff and ty cannot enforce. Line length 80 (ruff).
 1. Method order: magics → nonpublic (`__name`, `_name`) → wx overrides →
    event handlers → own public methods.
 2. Icons: `wx.ArtProvider` or SVG. No Unicode glyphs.
+3. Import `wx` only in `ui/`; entry point imports `ui` lazily (`PLC0415`).
 
 ## Tests
 

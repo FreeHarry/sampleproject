@@ -36,7 +36,7 @@ docs/build/
 .pytest_cache/
 
 # Agent session handoff
-/dev/handoff.md
+/dev/HANDOFF.md
 
 # Personal Claude overrides
 /.claude/settings.local.json

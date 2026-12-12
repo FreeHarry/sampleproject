@@ -19,7 +19,7 @@ Argument, missing → ask:
    `## [Unreleased]` to `## [V] - YYYY-MM-DD` (today); add a new empty
    `## [Unreleased]` above. Empty sections: delete.
 4. `uv run dev/check.py` must pass.
-5. `uvx pip-audit` (ask before the first run). Findings → stop and report.
+5. `uv audit --locked`. Findings → stop and report.
 6. Show the diff, wait for OK.
 7. `git commit -am "Release vV"` and `git tag -a vV -m "Release vV"`.
 8. Never push. Say: "Push with `git push --follow-tags`."

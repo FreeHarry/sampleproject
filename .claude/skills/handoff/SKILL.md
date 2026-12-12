@@ -1,13 +1,13 @@
 ---
 name: handoff
-description: Save the session state to dev/handoff.md, or resume from it. Use when the user wants to pause, continue later, resume, or the context is nearly full.
+description: Save the session state to dev/HANDOFF.md, or resume from it. Use when the user wants to pause, continue later, resume, or the context is nearly full.
 ---
 
 # Handoff
 
 ## Save (`/handoff`)
 
-Overwrite `dev/handoff.md` with exactly these sections, bullets only:
+Overwrite `dev/HANDOFF.md` with exactly these sections, bullets only:
 
 1. **Goal**: one line.
 2. **Decisions**: what the user decided, with reason.
@@ -22,6 +22,6 @@ Rules:
 
 ## Resume (`/handoff resume`)
 
-1. Read `dev/handoff.md`, run `git status --short` and `git log --oneline -5`.
+1. Read `dev/HANDOFF.md`, run `git status --short` and `git log --oneline -5`.
 2. Report differences between the file and the repo.
 3. Summarize Goal, Next and Open in max 8 lines and wait for the user's OK.
