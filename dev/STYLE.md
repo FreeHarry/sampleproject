@@ -67,14 +67,16 @@ Rules ruff and ty cannot enforce. Line length 80 (ruff).
 3. Catch broad exceptions only at the entry point; log them there.
 4. Exit codes: 0 ok, 1 error, 2 usage (argparse).
 5. Type hints on public functions.
-6. Paths with `pathlib`; open text files with `encoding="utf-8"`.
+6. Paths with `pathlib`.
+7. Pass `encoding=` to all text I/O (`open`, `read_text`, `write_text`).
+8. Use `"utf-8"`; use `"cp1252"` only for files that a legacy Windows ANSI
+   tool reads or writes.
 
 ## GUI (wx)
 
 1. Method order: magics → nonpublic (`__name`, `_name`) → wx overrides →
    event handlers → own public methods.
-2. Icons: `wx.ArtProvider` or SVG. No Unicode glyphs, no red for neutral
-   actions.
+2. Icons: `wx.ArtProvider` or SVG. No Unicode glyphs.
 
 ## Tests
 

@@ -19,7 +19,9 @@
 5. New behaviour needs a test; `hypothesis` for pure functions with input
    ranges.
 6. Module boundaries changed → update `dev/SPEC.md`.
-7. Never weaken the gate: no new `noqa`, ignores or lower coverage.
+7. Never weaken the gate: no lower coverage, no new global or per-file
+   ignores. `noqa` only if no clean fix exists: specific code, reason in
+   a comment, named in your report.
 8. User-visible change → one line under `[Unreleased]` in `CHANGELOG.md`
    (Keep a Changelog 1.1.0 sections): brief, sharp, explicit; extend a
    similar entry instead of adding one.

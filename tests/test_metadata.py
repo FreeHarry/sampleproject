@@ -23,7 +23,9 @@ def test_pkg_info_is_complete():
 
 
 def test_read_version_prefers_pyproject(tmp_path):
-    (tmp_path / "pyproject.toml").write_text('[project]\nversion = "9.8.7"\n')
+    (tmp_path / "pyproject.toml").write_text(
+        '[project]\nversion = "9.8.7"\n', encoding="utf-8"
+    )
     assert read_version(tmp_path) == "9.8.7"
 
 

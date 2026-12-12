@@ -35,7 +35,8 @@ def test_logs_to_file_without_stderr(tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "stderr", None)
     launcher.init_logging()
     launcher.logger.info("hello")
-    assert "hello" in (tmp_path / "sampleproject.log").read_text()
+    log = tmp_path / "sampleproject.log"
+    assert "hello" in log.read_text(encoding="utf-8")
 
 
 def test_unknown_option_exits_with_usage_error():
