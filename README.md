@@ -28,8 +28,8 @@ git config core.hooksPath dev/githooks   # gate before each commit
 
 ### Quality gate
 
-`uv run dev/check.py` runs ruff format, ruff check, ty and pytest with
-coverage (≥ 85 %). `--fix` applies fixes.
+`uv run dev/check.py` runs ruff format, ruff check, codespell, ty and pytest
+with coverage (≥ 85 %). `--fix` applies fixes.
 
 ### Code Styling
 

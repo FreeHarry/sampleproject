@@ -26,7 +26,8 @@ Rules ruff and ty cannot enforce. Line length 80 (ruff).
 
 ## Docstrings
 
-1. Sphinx style; summary on the first line, after the opening quotes.
+1. Sphinx style; summary is one short sentence on the first line, after the
+   opening quotes, never wrapped.
 2. Prefer one line:
 
     ```python
@@ -44,7 +45,8 @@ Rules ruff and ty cannot enforce. Line length 80 (ruff).
         """
     ```
 
-4. Add fields when parameters or errors need explaining:
+4. Add fields when parameters or errors need explaining; only Sphinx fields,
+   never `name = desc` lists:
 
     ```python
     def read_version(projdir: Path) -> str:
@@ -59,6 +61,11 @@ Rules ruff and ty cannot enforce. Line length 80 (ruff).
 
 1. Comment the why, never the what; never restate code, signature or types.
 2. Keep comments brief, sharp and explicit.
+
+## Text
+
+1. Comments, docstrings and messages in British English with correct
+   grammar; fix errors in lines you touch. Spelling: codespell (gate).
 
 ## Code
 

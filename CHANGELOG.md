@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- Quality gate checks spelling (codespell) and docstring format (ruff).
+
 ## [0.2.0] - 2026-12-12
 
 ### Added

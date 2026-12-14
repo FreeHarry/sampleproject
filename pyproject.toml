@@ -46,6 +46,7 @@ docs = [
   "sphinx",
 ]
 lint = [
+  "codespell>=2.4.3",
   "ruff",
   "ty",
 ]
@@ -67,7 +68,7 @@ show-fixes = true
 
 [tool.ruff.lint]
 select = [
-    "A004", "A005", "B", "C4", "E", "F", "G", "I", "LOG",
+    "A004", "A005", "B", "C4", "D200", "D205", "D212", "E", "F", "G", "I", "LOG",
     "PGH", "PLC0415", "PT", "RUF", "S", "SIM", "UP", "W",
 ]
 
@@ -78,6 +79,9 @@ select = [
 [tool.pytest.ini_options]
 addopts = "-q --strict-markers"
 testpaths = ["tests"]
+
+[tool.codespell]
+skip = "./build,./dist,./docs/build,./uv.lock,*.egg-info"
 
 [tool.coverage.run]
 branch = true
