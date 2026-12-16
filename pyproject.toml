@@ -29,31 +29,31 @@ sampleproject = "sampleproject.__main__:launch"
 
 [dependency-groups]
 dev = [
-  "build",
-  "cx_freeze; sys_platform=='win32'",
-  "pip",
-  "setuptools",
-  "wheel",
+  "build>=1.6.1",
+  "cx-freeze>=8.6 ; sys_platform == 'win32'",
+  "pip>=26.3.1",
+  "setuptools>=84.2.1",
+  "wheel>=0.48.0",
   {include-group = "docs"},
   {include-group = "lint"},
   {include-group = "test"},
 ]
 docs = [
-  "furo",
-  "myst-parser",
-  "sphinx-click",
-  "sphinx-copybutton",
-  "sphinx",
+  "furo>=2025.12.19",
+  "myst-parser>=5.2.0",
+  "sphinx-click>=6.2.0",
+  "sphinx-copybutton>=0.5.2",
+  "sphinx>=9.2.0",
 ]
 lint = [
   "codespell>=2.4.3",
-  "ruff",
-  "ty",
+  "ruff>=0.17.7",
+  "ty>=1.4.0",
 ]
 test = [
-  "hypothesis",
-  "pytest",
-  "pytest-cov",
+  "hypothesis>=6.177.0",
+  "pytest>=9.2.0",
+  "pytest-cov>=7.1.0",
 ]
 
 [tool.setuptools]
