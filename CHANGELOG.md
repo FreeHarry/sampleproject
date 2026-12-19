@@ -4,8 +4,16 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-19
+
 ### Added
-- Quality gate checks spelling (codespell) and docstring format (ruff).
+- Gate checks spelling, docstrings, type hints and pathlib; ty on all platforms.
+- README: usage, project layout and a table of development tasks.
+
+### Changed
+- Dependencies upgraded; all have minimum versions.
+- `align` audits all code on every run, `src/` and `tests/` included.
+- Style guide: British English, Sphinx fields, wx imports only in `ui/`.
 
 ## [0.2.0] - 2026-12-12
 
