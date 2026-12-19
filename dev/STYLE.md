@@ -74,10 +74,9 @@ Rules ruff and ty cannot enforce. Line length 80 (ruff).
    package base exception; its own errors inherit from it.
 3. Catch broad exceptions only at the entry point; log them there.
 4. Exit codes: 0 ok, 1 error, 2 usage (argparse).
-5. Type hints on public functions.
-6. Paths with `pathlib`.
-7. Pass `encoding=` to all text I/O (`open`, `read_text`, `write_text`).
-8. Use `"utf-8"`; use `"cp1252"` only for files that a legacy Windows ANSI
+5. Paths with `pathlib`.
+6. Pass `encoding=` to all text I/O (`open`, `read_text`, `write_text`).
+7. Use `"utf-8"`; use `"cp1252"` only for files that a legacy Windows ANSI
    tool reads or writes.
 
 ## GUI (wx)
@@ -85,7 +84,8 @@ Rules ruff and ty cannot enforce. Line length 80 (ruff).
 1. Method order: magics → nonpublic (`__name`, `_name`) → wx overrides →
    event handlers → own public methods.
 2. Icons: `wx.ArtProvider` or SVG. No Unicode glyphs.
-3. Import `wx` only in `ui/`; entry point imports `ui` lazily (`PLC0415`).
+3. Import `wx` at module level only in `ui/`; elsewhere only inside the
+   functions that need it (`PLC0415`). Entry point imports `ui` lazily.
 
 ## Tests
 

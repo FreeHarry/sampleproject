@@ -1,52 +1,83 @@
 # SampleProject
 
-SampleProject is a ...
+Template for Python applications: `src` layout, uv, a strict quality gate
+and rules for agentic coding with Claude Code. Replace this paragraph with
+what your project does.
 
-## Changelog
+- Single metadata source: `pyproject.toml`.
+- Fully typed; gate enforces format, lint, spelling, types and coverage.
+- Runs on Windows, Linux and macOS.
 
-## Installing
+## Requirements
 
-## Documentation
+- Python >= 3.13.4
+- [uv](https://docs.astral.sh/uv/)
 
-Project documentation belongs in `docs/`, development files in `dev/`.
+## Installation
+
+```bash
+uv tool install .
+```
+
+## Usage
+
+```bash
+sampleproject [-h] [--version] [-v]          # after installation
+uv run sampleproject [-h] [--version] [-v]   # from a checkout
+```
+
+`-v` logs debug messages. Exit codes: 0 ok, 1 error, 2 usage.
+
+## Project layout
+
+| Path | Purpose |
+|---|---|
+| `src/sampleproject/` | Package; `ui/`, `locale/`, `resources/` |
+| `tests/` | pytest tests |
+| `docs/` | Project documentation |
+| `dev/` | Gate, hooks, style guide, spec |
+| `.claude/` | Claude settings and skills |
 
 ## Development
 
-### Requirements
-
-[uv](https://docs.astral.sh/uv/); `uv sync` installs the dev tools.
-
-```shell
+```bash
+git clone https://github.com/FreeHarry/sampleproject
+cd sampleproject
 uv sync
-git config core.hooksPath dev/githooks   # gate before each commit
+git config core.hooksPath dev/githooks   # run the gate before each commit
 ```
 
-### Project metadata and versioning
+| Task | Command |
+|---|---|
+| Quality gate (format, lint, spelling, types, tests) | `uv run dev/check.py` |
+| Apply format and lint fixes | `uv run dev/check.py --fix` |
+| Single test | `uv run pytest tests/test_x.py::test_y` |
+| Bump version | `uv version --bump patch\|minor\|major` |
+| Build sdist and wheel | `uv build` |
 
-`pyproject.toml` is the only source. Bump with
-`uv version --bump patch|minor|major`.
+The gate requires test coverage >= 85 %. Project metadata, including the
+version, lives only in `pyproject.toml`.
+Versions follow the [Python version specifiers](https://packaging.python.org/en/latest/specifications/version-specifiers/).
+Code style: [dev/STYLE.md](dev/STYLE.md); architecture: [dev/SPEC.md](dev/SPEC.md).
 
-### Quality gate
+## Agentic coding
 
-`uv run dev/check.py` runs ruff format, ruff check, codespell, ty and pytest
-with coverage (≥ 85 %). `--fix` applies fixes.
+[CLAUDE.md](CLAUDE.md) holds the rules, `dev/hooks/` the Claude hooks and
+`.claude/skills/` the skills `align`, `handoff`, `release` and `spec`. Hooks
+format and lint each edited file; the Stop hook runs the gate. `release`
+completes the changelog from the git log.
 
-### Code Styling
-
-See [dev/STYLE.md](dev/STYLE.md). Spec: [dev/SPEC.md](dev/SPEC.md).
-
-### Agentic coding
-
-`CLAUDE.md` holds the rules, `dev/hooks/` the Claude hooks, and
-`.claude/skills/` the skills `align`, `handoff`, `release` and `spec`. The
-Stop hook runs the gate; `release` completes the changelog from the git
-log.
-
-### Align an existing project
+## Align an existing project
 
 In the existing repo, tell Claude: "Align to `<ref>` using
 `<ref>/.claude/skills/align/SKILL.md`", where `<ref>` is this repo's path or
-URL. Afterwards `/align <ref>` reruns it; it compares the current state and
-asks only about differences.
+URL. Afterwards `/align <ref>` reruns it, comparing the current state and
+asking only about differences.
 
-### Build
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## Licence
+
+[MIT](LICENSE.txt) © Harald Hanöfner
