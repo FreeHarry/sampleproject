@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Removed
+- codespell from the gate; spelling and grammar are checked by hand.
+
 ## [0.2.1] - 2026-12-19
 
 ### Added

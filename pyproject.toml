@@ -46,7 +46,6 @@ docs = [
   "sphinx>=9.2.0",
 ]
 lint = [
-  "codespell>=2.4.3",
   "ruff>=0.17.7",
   "ty>=1.4.0",
 ]
@@ -81,9 +80,6 @@ select = [
 [tool.pytest.ini_options]
 addopts = "-q --strict-markers"
 testpaths = ["tests"]
-
-[tool.codespell]
-skip = "./build,./dist,./docs/build,./uv.lock,*.egg-info"
 
 [tool.coverage.run]
 branch = true
