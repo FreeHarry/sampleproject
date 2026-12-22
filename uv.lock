@@ -340,6 +340,51 @@ wheels = [
 ]
 
 [[package]]
+name = "docinspector"
+version = "0.1.0"
+source = { editable = "../docinspector" }
+dependencies = [
+    { name = "docutils" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "docutils", specifier = ">=0.23.1" }]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "build", specifier = ">=1.6.1" },
+    { name = "furo", specifier = ">=2025.12.19" },
+    { name = "hypothesis", specifier = ">=6.177.0" },
+    { name = "myst-parser", specifier = ">=5.2.0" },
+    { name = "pip", specifier = ">=26.3.1" },
+    { name = "pytest", specifier = ">=9.2.0" },
+    { name = "pytest-cov", specifier = ">=7.1.0" },
+    { name = "ruff", specifier = ">=0.17.7" },
+    { name = "setuptools", specifier = ">=84.2.1" },
+    { name = "sphinx", specifier = ">=9.2.0" },
+    { name = "sphinx-click", specifier = ">=6.2.0" },
+    { name = "sphinx-copybutton", specifier = ">=0.5.2" },
+    { name = "ty", specifier = ">=1.4.0" },
+    { name = "wheel", specifier = ">=0.48.0" },
+]
+docs = [
+    { name = "furo", specifier = ">=2025.12.19" },
+    { name = "myst-parser", specifier = ">=5.2.0" },
+    { name = "sphinx", specifier = ">=9.2.0" },
+    { name = "sphinx-click", specifier = ">=6.2.0" },
+    { name = "sphinx-copybutton", specifier = ">=0.5.2" },
+]
+lint = [
+    { name = "ruff", specifier = ">=0.17.7" },
+    { name = "ty", specifier = ">=1.4.0" },
+]
+test = [
+    { name = "hypothesis", specifier = ">=6.177.0" },
+    { name = "pytest", specifier = ">=9.2.0" },
+    { name = "pytest-cov", specifier = ">=7.1.0" },
+]
+
+[[package]]
 name = "docutils"
 version = "0.23.1"
 source = { registry = "https://pypi.org/simple" }
@@ -906,6 +951,7 @@ source = { editable = "." }
 dev = [
     { name = "build" },
     { name = "cx-freeze", marker = "sys_platform == 'win32'" },
+    { name = "docinspector" },
     { name = "furo" },
     { name = "hypothesis" },
     { name = "myst-parser" },
@@ -929,6 +975,7 @@ docs = [
     { name = "sphinx-copybutton" },
 ]
 lint = [
+    { name = "docinspector" },
     { name = "ruff" },
     { name = "ty" },
 ]
@@ -945,6 +992,7 @@ test = [
 dev = [
     { name = "build", specifier = ">=1.6.1" },
     { name = "cx-freeze", marker = "sys_platform == 'win32'", specifier = ">=8.6" },
+    { name = "docinspector", editable = "../docinspector" },
     { name = "furo", specifier = ">=2025.12.19" },
     { name = "hypothesis", specifier = ">=6.177.0" },
     { name = "myst-parser", specifier = ">=5.2.0" },
@@ -968,6 +1016,7 @@ docs = [
     { name = "sphinx-copybutton", specifier = ">=0.5.2" },
 ]
 lint = [
+    { name = "docinspector", editable = "../docinspector" },
     { name = "ruff", specifier = ">=0.17.7" },
     { name = "ty", specifier = ">=1.4.0" },
 ]

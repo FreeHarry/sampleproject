@@ -5,7 +5,7 @@ and rules for agentic coding with Claude Code. Replace this paragraph with
 what your project does.
 
 - Single metadata source: `pyproject.toml`.
-- Fully typed; gate enforces format, lint, types and coverage.
+- Fully typed; gate enforces format, lint, docstrings, types and coverage.
 - Runs on Windows, Linux and macOS.
 
 ## Requirements
@@ -40,6 +40,9 @@ uv run sampleproject [-h] [--version] [-v]   # from a checkout
 
 ## Development
 
+`uv sync` expects a checkout of docinspector, which checks the docstrings, next
+to this project in `../docinspector`.
+
 ```bash
 git clone https://github.com/FreeHarry/sampleproject
 cd sampleproject
@@ -49,7 +52,7 @@ git config core.hooksPath dev/githooks   # run the gate before each commit
 
 | Task | Command |
 |---|---|
-| Quality gate (format, lint, types, tests) | `uv run dev/check.py` |
+| Quality gate (format, lint, docstrings, types, tests) | `uv run dev/check.py` |
 | Apply format and lint fixes | `uv run dev/check.py --fix` |
 | Single test | `uv run pytest tests/test_x.py::test_y` |
 | Bump version | `uv version --bump patch\|minor\|major` |

@@ -46,6 +46,7 @@ docs = [
   "sphinx>=9.2.0",
 ]
 lint = [
+  "docinspector",
   "ruff>=0.17.7",
   "ty>=1.4.0",
 ]
@@ -103,3 +104,6 @@ missing-type-argument = "error"
 [tool.uv]
 required-version = ">=0.13"
 preview-features = ["audit-command", "centralized-project-envs"]
+
+[tool.uv.sources]
+docinspector = {path = "../docinspector", editable = true}
