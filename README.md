@@ -40,9 +40,6 @@ uv run sampleproject [-h] [--version] [-v]   # from a checkout
 
 ## Development
 
-`uv sync` expects a checkout of docinspector, which checks the docstrings, next
-to this project in `../docinspector`.
-
 ```bash
 git clone https://github.com/FreeHarry/sampleproject
 cd sampleproject

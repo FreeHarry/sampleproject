@@ -342,46 +342,13 @@ wheels = [
 [[package]]
 name = "docinspector"
 version = "0.1.0"
-source = { editable = "../docinspector" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "docutils" },
 ]
-
-[package.metadata]
-requires-dist = [{ name = "docutils", specifier = ">=0.23.1" }]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "build", specifier = ">=1.6.1" },
-    { name = "furo", specifier = ">=2025.12.19" },
-    { name = "hypothesis", specifier = ">=6.177.0" },
-    { name = "myst-parser", specifier = ">=5.2.0" },
-    { name = "pip", specifier = ">=26.3.1" },
-    { name = "pytest", specifier = ">=9.2.0" },
-    { name = "pytest-cov", specifier = ">=7.1.0" },
-    { name = "ruff", specifier = ">=0.17.7" },
-    { name = "setuptools", specifier = ">=84.2.1" },
-    { name = "sphinx", specifier = ">=9.2.0" },
-    { name = "sphinx-click", specifier = ">=6.2.0" },
-    { name = "sphinx-copybutton", specifier = ">=0.5.2" },
-    { name = "ty", specifier = ">=1.4.0" },
-    { name = "wheel", specifier = ">=0.48.0" },
-]
-docs = [
-    { name = "furo", specifier = ">=2025.12.19" },
-    { name = "myst-parser", specifier = ">=5.2.0" },
-    { name = "sphinx", specifier = ">=9.2.0" },
-    { name = "sphinx-click", specifier = ">=6.2.0" },
-    { name = "sphinx-copybutton", specifier = ">=0.5.2" },
-]
-lint = [
-    { name = "ruff", specifier = ">=0.17.7" },
-    { name = "ty", specifier = ">=1.4.0" },
-]
-test = [
-    { name = "hypothesis", specifier = ">=6.177.0" },
-    { name = "pytest", specifier = ">=9.2.0" },
-    { name = "pytest-cov", specifier = ">=7.1.0" },
+sdist = { url = "https://files.pythonhosted.org/packages/3f/72/652714909917eb2aa4b87aa84cf063a0e8e611e198fd7f1dbeb086e3b695/docinspector-0.1.0.tar.gz", hash = "sha256:417480f2548b9e5175d91d7ca7d77f9bacd95d25e4da95ba24e2d61a2bfe0ff4", size = 43862, upload-time = "2026-12-22T15:50:45.966Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/24/ff/5a696758bea5848cfe1db3e32b97fd969af19fafd5c3f472206879fa58ad/docinspector-0.1.0-py3-none-any.whl", hash = "sha256:22641f1d9df2f0644e0cf4c30939f8561aff059c191c8664c2dee0c3652e55f4", size = 24263, upload-time = "2026-12-22T15:50:44.921Z" },
 ]
 
 [[package]]
@@ -992,7 +959,7 @@ test = [
 dev = [
     { name = "build", specifier = ">=1.6.1" },
     { name = "cx-freeze", marker = "sys_platform == 'win32'", specifier = ">=8.6" },
-    { name = "docinspector", editable = "../docinspector" },
+    { name = "docinspector", specifier = ">=0.1.0" },
     { name = "furo", specifier = ">=2025.12.19" },
     { name = "hypothesis", specifier = ">=6.177.0" },
     { name = "myst-parser", specifier = ">=5.2.0" },
@@ -1016,7 +983,7 @@ docs = [
     { name = "sphinx-copybutton", specifier = ">=0.5.2" },
 ]
 lint = [
-    { name = "docinspector", editable = "../docinspector" },
+    { name = "docinspector", specifier = ">=0.1.0" },
     { name = "ruff", specifier = ">=0.17.7" },
     { name = "ty", specifier = ">=1.4.0" },
 ]

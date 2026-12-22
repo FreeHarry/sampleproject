@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
-- Gate and edit hook check docstrings with docinspector from `../docinspector`.
+- Gate and edit hook check docstrings with docinspector.
 
 ### Changed
 - Gate checks naming, blind excepts, more docstring rules and generic types.
