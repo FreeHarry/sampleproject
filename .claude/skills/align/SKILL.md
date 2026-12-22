@@ -5,7 +5,15 @@ description: Align this repo to the reference project (sampleproject) - compare,
 
 # Align
 
-Argument: `<ref>`, path or git URL of the reference. Missing → ask.
+Argument: `<ref>`, path or git URL of the reference. Missing → latest release
+of `https://github.com/FreeHarry/sampleproject`:
+
+- Tag: `gh release view -R FreeHarry/sampleproject --json tagName`; if that
+  fails, `tag_name` from
+  `curl -fsS https://api.github.com/repos/FreeHarry/sampleproject/releases/latest`.
+- `git clone --depth 1 --branch <tag> <url>` into the scratchpad.
+- No tag or clone → ask; never use `main` instead.
+
 URL → clone it into the scratchpad. Never commit; never touch `<ref>`.
 
 0. If `<ref>/.claude/skills/align/SKILL.md` differs from this file, follow
@@ -13,8 +21,9 @@ URL → clone it into the scratchpad. Never commit; never touch `<ref>`.
 
 ## Manifest
 
-- Copy: `dev/STYLE.md`, `dev/check.py`, `dev/hooks/`, `dev/githooks/`,
-  `.claude/settings.json`, `.claude/skills/{align,handoff,release,spec}/`.
+- Copy: `dev/STYLE.md`, `dev/check.py`, `dev/release_notes.py`, `dev/hooks/`,
+  `dev/githooks/`, `.github/workflows/release.yml`, `.claude/settings.json`,
+  `.claude/skills/{align,handoff,release,spec}/`.
 - Merge: `CLAUDE.md` (Commands, Rules; keep the target's own sections),
   `pyproject.toml` (`[tool.*]`, groups `lint` and `test`; coverage `source` =
   own package), `.gitignore` entries, `.python-version`, `CHANGELOG.md`
@@ -45,4 +54,5 @@ URL → clone it into the scratchpad. Never commit; never touch `<ref>`.
 8. Run `uv sync`, `git config core.hooksPath dev/githooks`,
    `uv run dev/check.py --fix`; fix or report what still fails.
 9. `dev/SPEC.md` missing or empty → run the `spec` skill.
-10. Show `git status --short` and a one-line summary per decision.
+10. Show `git status --short`, the reference version used and a one-line
+    summary per decision.

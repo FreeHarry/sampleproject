@@ -7,6 +7,9 @@ All notable changes to this project will be documented in this file.
 ### Added
 - Pushing a version tag creates a GitHub release with its changelog section.
 
+### Changed
+- `align` without argument uses the latest GitHub release as reference.
+
 ## [0.3.0] - 2026-12-22
 
 ### Added

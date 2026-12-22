@@ -1,6 +1,6 @@
 # Todo
 
-If you have any suggestions or comments, feel free to contact me per mail.
+If you have any suggestions or comments, feel free to open an issue.
 
 ## Roadmap
 

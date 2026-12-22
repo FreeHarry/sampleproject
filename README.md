@@ -71,10 +71,11 @@ release with that changelog section as notes.
 
 ## Align an existing project
 
-In the existing repo, tell Claude: "Align to `<ref>` using
-`<ref>/.claude/skills/align/SKILL.md`", where `<ref>` is this repo's path or
-URL. Afterwards `/align <ref>` reruns it, comparing the current state and
-asking only about differences.
+In the existing repo, tell Claude: "Clone the latest release of
+https://github.com/FreeHarry/sampleproject and align to it using its
+`.claude/skills/align/SKILL.md`". Afterwards `/align` reruns it against the
+latest release, asking only about differences; `/align <ref>` uses another
+path or URL.
 
 ## Changelog
 
