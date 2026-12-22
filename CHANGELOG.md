@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-22
+
 ### Added
 - Gate and edit hook check docstrings with docinspector.
 
@@ -13,6 +15,10 @@ All notable changes to this project will be documented in this file.
 
 ### Removed
 - codespell from the gate; spelling and grammar are checked by hand.
+
+### Fixed
+- Source package excludes `dev/`, `CLAUDE.md` and `TODO.md`.
+- Licence file is recognisable as MIT.
 
 ## [0.2.1] - 2026-12-19
 
