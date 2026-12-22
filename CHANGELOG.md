@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- Pushing a version tag creates a GitHub release with its changelog section.
+
 ## [0.3.0] - 2026-12-22
 
 ### Added

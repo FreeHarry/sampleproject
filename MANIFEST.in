@@ -11,6 +11,8 @@ graft src/sampleproject/locale
 graft src/sampleproject/resources
 graft tests
 
+# Needs dev/, which is not packaged
+exclude tests/test_release_notes.py
 prune dev
 
 global-exclude *.py[cod]

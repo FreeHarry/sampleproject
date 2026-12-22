@@ -37,6 +37,7 @@ uv run sampleproject [-h] [--version] [-v]   # from a checkout
 | `docs/` | Project documentation |
 | `dev/` | Gate, hooks, style guide, spec |
 | `.claude/` | Claude settings and skills |
+| `.github/` | Workflow that creates GitHub releases |
 
 ## Development
 
@@ -65,7 +66,8 @@ Code style: [dev/STYLE.md](dev/STYLE.md); architecture: [dev/SPEC.md](dev/SPEC.m
 [CLAUDE.md](CLAUDE.md) holds the rules, `dev/hooks/` the Claude hooks and
 `.claude/skills/` the skills `align`, `handoff`, `release` and `spec`. Hooks
 format and lint each edited file; the Stop hook runs the gate. `release`
-completes the changelog from the git log.
+completes the changelog from the git log; pushing its tag creates the GitHub
+release with that changelog section as notes.
 
 ## Align an existing project
 
@@ -76,7 +78,8 @@ asking only about differences.
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md).
+See [CHANGELOG.md](CHANGELOG.md) and the
+[releases](https://github.com/FreeHarry/sampleproject/releases).
 
 ## Licence
 
