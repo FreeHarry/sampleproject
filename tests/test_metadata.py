@@ -1,4 +1,4 @@
-"""Metadata has a single source: ``pyproject.toml``."""
+"""Metadata has a single source: 'pyproject.toml'."""
 
 import importlib.metadata
 import tomllib

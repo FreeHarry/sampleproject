@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- Gate checks naming, blind excepts, more docstring rules and generic types.
+- Style guide: docstrings in prose, fields only if needed; wx rule relaxed.
+
 ### Removed
 - codespell from the gate; spelling and grammar are checked by hand.
 

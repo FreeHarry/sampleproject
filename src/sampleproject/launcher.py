@@ -18,9 +18,8 @@ EXIT_ERROR = 1
 def launch(argv: list[str] | None = None) -> int:
     """Run the application and return its exit code.
 
-    Unexpected errors are logged with traceback and end with `EXIT_ERROR`.
-
-    :param argv: Command line arguments; `None` means ``sys.argv[1:]``.
+    Unexpected errors are logged with traceback and end with
+    :data:`EXIT_ERROR`. ``argv`` defaults to the command line arguments.
     """
     args = parse_args(argv)
     init_logging(args.verbose)

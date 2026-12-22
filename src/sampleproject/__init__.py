@@ -1,4 +1,4 @@
-"""Package constants; ``pyproject.toml`` is the single metadata source."""
+"""Package constants; 'pyproject.toml' is the single metadata source."""
 
 import importlib.metadata
 import sys
@@ -25,10 +25,10 @@ else:
 
 
 def read_version(projdir: Path) -> str:
-    """Return the version from ``pyproject.toml`` or the metadata.
+    """Return the version from 'pyproject.toml' or the metadata.
 
-    :param projdir: Directory that may contain ``pyproject.toml``.
-    :raises LookupError: If neither source provides a version.
+    ``projdir`` may lack the file, as in frozen builds. Raise
+    :exc:`LookupError` if neither source provides a version.
     """
     pyproject = projdir / "pyproject.toml"
     if pyproject.is_file(follow_symlinks=False):
