@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- Release workflow uses uv; `release` reminds to approve an upload to PyPI.
+- `align` offers the files for GitHub releases as an optional choice.
+
 ## [0.4.0] - 2026-12-22
 
 ### Added

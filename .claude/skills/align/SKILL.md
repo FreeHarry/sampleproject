@@ -21,9 +21,10 @@ URL → clone it into the scratchpad. Never commit; never touch `<ref>`.
 
 ## Manifest
 
-- Copy: `dev/STYLE.md`, `dev/check.py`, `dev/release_notes.py`, `dev/hooks/`,
-  `dev/githooks/`, `.github/workflows/release.yml`, `.claude/settings.json`,
-  `.claude/skills/{align,handoff,release,spec}/`.
+- Copy: `dev/STYLE.md`, `dev/check.py`, `dev/hooks/`, `dev/githooks/`,
+  `.claude/settings.json`, `.claude/skills/{align,handoff,release,spec}/`.
+- Optional, GitHub releases: `.github/workflows/release.yml`,
+  `dev/release_notes.py`.
 - Merge: `CLAUDE.md` (Commands, Rules; keep the target's own sections),
   `pyproject.toml` (`[tool.*]`, groups `lint` and `test`; coverage `source` =
   own package), `.gitignore` entries, `.python-version`, `CHANGELOG.md`
@@ -35,8 +36,8 @@ URL → clone it into the scratchpad. Never commit; never touch `<ref>`.
 
 ## Steps
 
-1. Classify each Copy and Merge item: identical, missing or differs. Skip
-   identical ones silently.
+1. Classify each Copy, Merge and Optional item: identical, missing or
+   differs. Skip identical ones silently.
 2. A difference explained in the target's `CLAUDE.md` is intended: skip it.
 3. Nothing left → report "aligned" and stop.
 4. Files: multi-select `AskUserQuestion`, one option per differing file,
@@ -48,6 +49,8 @@ URL → clone it into the scratchpad. Never commit; never touch `<ref>`.
    or TOML table, with a one-line summary each. None checked = keep the
    file.
 6. Then one round, only if relevant:
+   - GitHub releases: one question for the Optional files, not in steps 4
+     and 5: take or skip. Name what the target would lose, e.g. a PyPI job.
    - Conform: fix now, list as next steps, or skip.
    - Coverage: only if below `fail_under`; baseline it or add tests.
 7. Apply the choices. Coverage baseline = the measured value; only raise it.
