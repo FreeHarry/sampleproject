@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+- Build backend is `uv_build` instead of setuptools.
+
+### Removed
+- `setup.py`, `MANIFEST.in`; build, cx-freeze, pip, setuptools, wheel (dev).
+- `sys.path` change in `__main__.py`; start with `uv run sampleproject`.
+
 ## [0.4.1] - 2026-12-28
 
 ### Changed
