@@ -4,8 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- `align`, `handoff` and `release` show their options in the `/` menu.
+
 ### Changed
-- Build backend is `uv_build` instead of setuptools.
+- Build backend is `uv_build`; packages never contain `.env` or `*.pem` files.
 
 ### Removed
 - `setup.py`, `MANIFEST.in`; build, cx-freeze, pip, setuptools, wheel (dev).

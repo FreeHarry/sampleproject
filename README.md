@@ -35,7 +35,7 @@ uv run sampleproject [-h] [--version] [-v]   # from a checkout
 | `src/sampleproject/` | Package; `ui/`, `locale/`, `resources/` |
 | `tests/` | pytest tests |
 | `docs/` | Project documentation |
-| `dev/` | Gate, hooks, style guide, spec |
+| `dev/` | Gate, hooks, release notes script, style guide, spec |
 | `.claude/` | Claude settings and skills |
 | `.github/` | Workflow that creates GitHub releases |
 
@@ -65,7 +65,7 @@ Code style: [dev/STYLE.md](dev/STYLE.md); architecture: [dev/SPEC.md](dev/SPEC.m
 
 [CLAUDE.md](CLAUDE.md) holds the rules, `dev/hooks/` the Claude hooks and
 `.claude/skills/` the skills `align`, `handoff`, `release` and `spec`. Hooks
-format and lint each edited file; the Stop hook runs the gate. `release`
+format and lint each edited Python file; the Stop hook runs the gate. `release`
 completes the changelog from the git log; pushing its tag creates the GitHub
 release with that changelog section as notes.
 
