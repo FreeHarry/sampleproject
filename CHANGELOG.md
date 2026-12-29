@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+- Edit hook reports unused imports instead of removing them.
+- Post-releases like `1.0.post1` no longer count as pre-releases.
+
 ## [0.5.0] - 2026-12-29
 
 ### Added
