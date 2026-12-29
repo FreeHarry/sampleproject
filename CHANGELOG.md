@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 - Build backend is `uv_build`; packages never contain `.env` or `*.pem` files.
+- Edit hook skips files outside the project.
 
 ### Removed
 - `setup.py`, `MANIFEST.in`; build, cx-freeze, pip, setuptools, wheel (dev).

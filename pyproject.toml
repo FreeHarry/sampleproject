@@ -55,12 +55,13 @@ test = [
 [tool.uv.build-backend]
 source-include = ["CHANGELOG.md", "docs/**", "tests/**"]
 # uv_build ignores .gitignore, so secrets are excluded here as well. The
-# excluded test needs dev/, which is not packaged.
+# excluded tests need dev/, which is not packaged.
 source-exclude = [
   ".env",
   ".env.*",
   "*.pem",
   "/docs/build",
+  "/tests/test_post_edit.py",
   "/tests/test_release_notes.py",
 ]
 
