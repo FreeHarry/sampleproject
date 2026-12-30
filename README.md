@@ -56,10 +56,15 @@ git config core.hooksPath dev/githooks   # run the gate before each commit
 | Bump version | `uv version --bump patch\|minor\|major` |
 | Build all packages into `dist/` | `uv run dev/build_dist.py` |
 
-`dev/build_dist.py` zips the documentation (`docs/make.py`), builds sdist and wheel
-and, on Windows, the app: `[tool.cxfreeze]` in `pyproject.toml` configures
-cx_Freeze, `setup.iss` the installer. Missing parts are skipped. Adapt the script
-to the project, above all its data files. `setup.iss` gets the version by:
+`dev/build_dist.py` zips the documentation built by `docs/make.py`, builds sdist
+and wheel and, on Windows, the app with cx_Freeze and its installer with Inno
+Setup. Missing parts are skipped. Adapt the script to the project, above all its
+data files. An app needs:
+
+- `cx-freeze>=8.7 ; sys_platform == 'win32'` in the group `dev`.
+- `[tool.cxfreeze]` in `pyproject.toml` with the executables and options.
+- For the installer: `iscc` on `PATH` and a `setup.iss` that packs the folder
+  `build`, writes to `build-setup-x64` and accepts the version:
 
 ```text
 #ifndef MyAppVersion
