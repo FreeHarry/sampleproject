@@ -29,6 +29,8 @@ URL → clone it into the scratchpad. Never commit; never touch `<ref>`.
   `.claude/settings.json`, `.claude/skills/{align,handoff,release,spec}/`.
 - Optional, GitHub releases: `.github/workflows/release.yml`,
   `dev/release_notes.py`.
+- Adapt: `dev/build_dist.py`, `tests/test_build_dist.py`. Take over fixes; never
+  overwrite the target's data files, extra steps and their tests.
 - Merge: `CLAUDE.md` (Commands, Rules; keep the target's own sections),
   `pyproject.toml` (`[tool.*]`, groups `lint` and `test`; coverage `source` =
   own package), `.gitignore` entries, `.python-version`, `CHANGELOG.md`
@@ -40,13 +42,13 @@ URL → clone it into the scratchpad. Never commit; never touch `<ref>`.
 
 ## Steps
 
-1. Classify each Copy, Merge and Optional item: identical, missing or
+1. Classify each Copy, Adapt, Merge and Optional item: identical, missing or
    differs. Skip identical ones silently.
 2. A difference explained in the target's `CLAUDE.md` is intended: skip it.
 3. Nothing left → report "aligned" and stop.
 4. Files: multi-select `AskUserQuestion`, one option per differing file,
-   4 per question. Checked = take the reference version; for Merge files
-   only the parts the reference owns, named in the label, e.g.
+   4 per question. Checked = take the reference version; for Merge
+   and Adapt files only the parts the reference owns, named in the label, e.g.
    "pyproject.toml (tool sections only)". Description: one-line diff
    summary.
 5. Per unchecked file: multi-select its single changes, one option per hunk

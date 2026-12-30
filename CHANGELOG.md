@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- `dev/build_dist.py` builds docs, sdist, wheel, Windows app and installer.
+
 ## [0.5.1] - 2026-12-29
 
 ### Fixed

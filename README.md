@@ -35,7 +35,7 @@ uv run sampleproject [-h] [--version] [-v]   # from a checkout
 | `src/sampleproject/` | Package; `ui/`, `locale/`, `resources/` |
 | `tests/` | pytest tests |
 | `docs/` | Project documentation |
-| `dev/` | Gate, hooks, release notes script, style guide, spec |
+| `dev/` | Gate, build script, hooks, release notes script, style guide, spec |
 | `.claude/` | Claude settings and skills |
 | `.github/` | Workflow that creates GitHub releases |
 
@@ -54,7 +54,18 @@ git config core.hooksPath dev/githooks   # run the gate before each commit
 | Apply format and lint fixes | `uv run dev/check.py --fix` |
 | Single test | `uv run pytest tests/test_x.py::test_y` |
 | Bump version | `uv version --bump patch\|minor\|major` |
-| Build sdist and wheel | `uv build` |
+| Build all packages into `dist/` | `uv run dev/build_dist.py` |
+
+`dev/build_dist.py` zips the documentation (`docs/make.py`), builds sdist and wheel
+and, on Windows, the app: `[tool.cxfreeze]` in `pyproject.toml` configures
+cx_Freeze, `setup.iss` the installer. Missing parts are skipped. Adapt the script
+to the project, above all its data files. `setup.iss` gets the version by:
+
+```text
+#ifndef MyAppVersion
+  #define MyAppVersion "0.0.0"
+#endif
+```
 
 The gate requires test coverage >= 85 %. Project metadata, including the
 version, lives only in `pyproject.toml`.
