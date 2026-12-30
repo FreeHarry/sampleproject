@@ -27,8 +27,10 @@ URL → clone it into the scratchpad. Never commit; never touch `<ref>`.
 
 - Copy: `dev/STYLE.md`, `dev/scripts/check.py`, `dev/hooks/`, `dev/githooks/`,
   `.claude/settings.json`, `.claude/skills/{align,handoff,release,spec}/`.
-- Optional, GitHub releases: `.github/workflows/release.yml`,
+- Optional, GitHub releases: `.github/workflows/release.yml` (needs `ci.yml`),
   `dev/scripts/release_notes.py`.
+- Optional, GitHub CI: `.github/workflows/nightly.yml`; adapt `ci.yml`: keep
+  the target's systems, setup steps and extra jobs.
 - Adapt: `dev/scripts/build_dist.py`, `tests/test_build_dist.py`. Keep the
   target's settings at the top and the tests of them; the rest equals the
   reference.
@@ -58,8 +60,8 @@ URL → clone it into the scratchpad. Never commit; never touch `<ref>`.
    or TOML table, with a one-line summary each. None checked = keep the
    file.
 6. Then one round, only if relevant:
-   - GitHub releases: one question for the Optional files, not in steps 4
-     and 5: take or skip. Name what the target would lose, e.g. a PyPI job.
+   - GitHub: one question each for releases and CI, not in steps 4 and 5:
+     take or skip. Name what the target would lose, e.g. a PyPI job.
    - Conform: fix now, list as next steps, or skip.
    - Coverage: only if below `fail_under`; baseline it or add tests.
 7. Apply the choices. Coverage baseline = the measured value; only raise it.

@@ -38,7 +38,7 @@ uv run sampleproject [-h] [--version] [-v]   # from a checkout
 | `dev/` | Style guide, spec, hooks |
 | `dev/scripts/` | Gate, build and release notes scripts, own scripts of the project |
 | `.claude/` | Claude settings and skills |
-| `.github/` | Workflow that creates GitHub releases |
+| `.github/` | Workflows for tests and GitHub releases |
 
 ## Development
 
@@ -102,7 +102,14 @@ Code style: [dev/STYLE.md](dev/STYLE.md); architecture: [dev/SPEC.md](dev/SPEC.m
 `.claude/skills/` the skills `align`, `handoff`, `release` and `spec`. Hooks
 format and lint each edited Python file; the Stop hook runs the gate. `release`
 completes the changelog from the git log; pushing its tag creates the GitHub
-release with that changelog section as notes.
+release with that changelog section as notes, if the tests pass.
+
+## Continuous integration
+
+`ci.yml` runs the gate on Windows, Linux and macOS: for pull requests, before
+each release, nightly and by hand (`gh workflow run ci.yml`). A push to `main`
+doesn't start it, as the commit hook has run the gate already. `nightly.yml`
+tests a new commit up to three times, until it passes.
 
 ## Align an existing project
 

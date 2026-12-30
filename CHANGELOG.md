@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 - `build_dist.py` builds docs, sdist, wheel, Windows app and installer.
+- CI on Windows, Linux and macOS: nightly, by hand and before each release.
 
 ### Changed
 - Scripts moved from `dev/` to `dev/scripts/`; `align` moves them too.
