@@ -1,10 +1,11 @@
 #!/usr/bin/env -S uv run
 """Build all packages into ``dist/<name>-<version>``.
 
-Run ``uv run dev/scripts/build_dist.py``; flags such as ``--docs`` run single
-steps, such as ``--no-docs`` leave them out, ``--help`` lists them all. Missing
-parts are skipped, the Windows ones also on other platforms. Stops at the first
-error. Exit code 0 = no error. Options of the tools are in ``pyproject.toml``.
+Run ``uv run dev/scripts/build_dist.py``; flags such as ``--docs`` run only
+these steps, ``--no-docs`` etc. leave steps out, ``--help`` lists all flags.
+Missing parts are skipped, the Windows ones also on other platforms. Stops at
+the first error. Exit code 0 = no error. Options of the tools are in
+``pyproject.toml``.
 """
 
 import argparse

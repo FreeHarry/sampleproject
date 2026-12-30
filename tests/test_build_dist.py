@@ -174,7 +174,7 @@ def test_flags_run_single_steps(
     assert old.exists()
 
 
-@pytest.mark.usefixtures("app")
+@pytest.mark.usefixtures("app", "calls")
 @pytest.mark.parametrize(
     ("flags", "expected"),
     [
@@ -182,7 +182,6 @@ def test_flags_run_single_steps(
         (["--win-app", "--win-zip"], {"win-app", "demo-1.0-win-app.zip"}),
     ],
 )
-@pytest.mark.usefixtures("calls")
 def test_app_is_only_zipped_on_request(
     build_dist: ModuleType,
     tmp_path: Path,
@@ -280,7 +279,7 @@ def test_failing_tool_stops_the_build(
     assert build_dist.main([]) == 1
     captured = capsys.readouterr()
     assert "FAILED" in captured.err
-    assert "Skip the app" not in captured.out
+    assert "Skip the Windows app" not in captured.out
 
 
 # ============================================================================ #

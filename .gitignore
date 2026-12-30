@@ -5,9 +5,7 @@ __pycache__/
 
 # Distribution / packaging
 /build/
-/build-setup-x64/
 /dist/
-/dist-pkg/
 /sdist/
 /wheels/
 *.egg-info/
@@ -23,9 +21,6 @@ docs/build/
 .env
 .env.*
 *.pem
-
-# Temporary dev-stuff
-/dev/temp/
 
 # Ruff cache
 .ruff_cache/
