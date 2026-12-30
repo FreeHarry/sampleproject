@@ -35,7 +35,8 @@ uv run sampleproject [-h] [--version] [-v]   # from a checkout
 | `src/sampleproject/` | Package; `ui/`, `locale/`, `resources/` |
 | `tests/` | pytest tests |
 | `docs/` | Project documentation |
-| `dev/` | Gate, build script, hooks, release notes script, style guide, spec |
+| `dev/` | Style guide, spec, hooks |
+| `dev/scripts/` | Gate, build and release notes scripts, own scripts of the project |
 | `.claude/` | Claude settings and skills |
 | `.github/` | Workflow that creates GitHub releases |
 
@@ -50,25 +51,30 @@ git config core.hooksPath dev/githooks   # run the gate before each commit
 
 | Task | Command |
 |---|---|
-| Quality gate (format, lint, docstrings, types, tests) | `uv run dev/check.py` |
-| Apply format and lint fixes | `uv run dev/check.py --fix` |
+| Quality gate (format, lint, docstrings, types, tests) | `uv run dev/scripts/check.py` |
+| Apply format and lint fixes | `uv run dev/scripts/check.py --fix` |
 | Single test | `uv run pytest tests/test_x.py::test_y` |
 | Bump version | `uv version --bump patch\|minor\|major` |
-| Build all packages into `dist/` | `uv run dev/build_dist.py` |
+| Build all packages into `dist/` | `uv run dev/scripts/build_dist.py` |
+| Build single packages | `uv run dev/scripts/build_dist.py --docs --sdist --wheel --win-app --win-installer` |
 
-`dev/build_dist.py` zips the documentation built by `docs/make.py`, builds sdist
-and wheel and, on Windows, the app with cx_Freeze and its installer with Inno
-Setup. Missing parts are skipped. Adapt the script to the project, above all its
-data files. An app needs:
+`build_dist.py` zips the documentation, builds sdist and wheel and, on Windows,
+the app with cx_Freeze and its installer with Inno Setup. Missing parts are
+skipped. Adapt only the settings at its top: documentation script, scripts to
+run before freezing, data files. An app needs:
 
 - `cx-freeze>=8.7 ; sys_platform == 'win32'` in the group `dev`.
 - `[tool.cxfreeze]` in `pyproject.toml` with the executables and options.
-- For the installer: `iscc` on `PATH` and a `setup.iss` that packs the folder
-  `build`, writes to `build-setup-x64` and accepts the version:
+- For the installer: `iscc` on `PATH` and a `setup.iss` that accepts the version
+  and the folder of the app; the script also sets the output folder. Name
+  the installer `<name>-<version>-win-installer`:
 
 ```text
 #ifndef MyAppVersion
   #define MyAppVersion "0.0.0"
+#endif
+#ifndef MyAppSourceDir
+  #define MyAppSourceDir "build"
 #endif
 ```
 

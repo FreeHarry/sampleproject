@@ -5,7 +5,10 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
-- `dev/build_dist.py` builds docs, sdist, wheel, Windows app and installer.
+- `build_dist.py` builds docs, sdist, wheel, Windows app and installer.
+
+### Changed
+- Scripts moved from `dev/` to `dev/scripts/`; `align` moves them too.
 
 ## [0.5.1] - 2026-12-29
 

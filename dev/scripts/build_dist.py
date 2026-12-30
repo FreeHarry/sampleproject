@@ -1,10 +1,10 @@
 #!/usr/bin/env -S uv run
 """Build all packages into ``dist/<name>-<version>``.
 
-Run ``uv run dev/build_dist.py [docs|source|app ...]``; without a step, all of
-them run. The app is only built on Windows; missing parts are skipped. Stops at
-the first error. Exit code 0 = no error. Options of the tools are in
-``pyproject.toml``.
+Run ``uv run dev/scripts/build_dist.py``; flags such as ``--docs`` run single
+steps, ``--help`` lists them. Missing parts are skipped, app and installer also
+outside Windows. Stops at the first error. Exit code 0 = no error. Options of
+the tools are in ``pyproject.toml``.
 """
 
 import argparse
@@ -17,18 +17,35 @@ import shutil
 import subprocess
 import sys
 import tomllib
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parent.parent
-IS_WINNT = os.name == "nt"
-INNO_SETUP_EXE = "iscc"
-
+# Settings of this project; the code below is the same in all projects.
+# Script that builds the documentation, and the folder of its HTML output:
+DOCS_SCRIPT = "docs/make.py"
+DOCS_HTML = "docs/build/html"
+# Scripts to run before freezing the app, with arguments:
+WIN_APP_SCRIPTS: list[list[str]] = []
 # Data files of the app: {package or folder: patterns}. Folders start with '.'.
 # Beside the executable, relative to the package or folder:
-FILES = {".": ["CHANGELOG.md", "LICENSE.txt"]}
+FILES: dict[str, list[str]] = {".": ["CHANGELOG.md", "LICENSE.txt"]}
 # In library.zip, below the package name:
 ZIP_FILES: dict[str, list[str]] = {}
+
+# ============================================================================ #
+# Constants
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+IS_WINNT = os.name == "nt"
+INNO_SETUP_EXE = "iscc"
+STEPS = {
+    "docs": "zip the documentation",
+    "sdist": "build the source distribution",
+    "wheel": "build the wheel",
+    "win-app": "build the Windows app with cx_Freeze",
+    "win-installer": "build its installer from the app built last",
+}
 
 # ============================================================================ #
 # Helpers
@@ -101,40 +118,42 @@ def find_files(
 @functools.cache
 def make_docs() -> Path | None:
     """Build the documentation once; return its folder, `None` without docs."""
-    script = ROOT / "docs" / "make.py"
-    if not script.exists():
+    if not (ROOT / DOCS_SCRIPT).exists():
         return None
-    run(sys.executable, script, "clean")
-    run(sys.executable, script)
-    return ROOT / "docs" / "build" / "html"
+    html = ROOT / DOCS_HTML
+    remove(html)
+    run(sys.executable, DOCS_SCRIPT)
+    return html
 
 
 def build_docs() -> None:
     """Zip the documentation."""
     html = make_docs()
     if html is None:
-        print("Skip the documentation: no 'docs/make.py'.")
+        print(f"Skip the documentation: no '{DOCS_SCRIPT}'.")
         return
     zip_folder(html, "-docs")
 
 
-def build_source() -> None:
-    """Build sdist and wheel."""
-    run("uv", "build", "--no-create-gitignore", "--out-dir", output_path())
+def build_source(kinds: Sequence[str]) -> None:
+    """Build sdist, wheel or both; both means the wheel from the sdist."""
+    flags = [f"--{kinds[0]}"] if len(kinds) == 1 else []
+    command = ["uv", "build", "--no-create-gitignore", *flags]
+    run(*command, "--out-dir", output_path())
 
 
 # ============================================================================ #
 # Windows app
 
 
-def has_app() -> bool:
+def has_win_app() -> bool:
     """Return `True` if the app can be built here."""
     return IS_WINNT and "cxfreeze" in read_pyproject().get("tool", {})
 
 
-def has_installer() -> bool:
-    """Return `True` if the app gets an installer."""
-    return has_app() and (ROOT / "setup.iss").exists()
+def has_win_installer() -> bool:
+    """Return `True` if the installer can be built here."""
+    return has_win_app() and (ROOT / "setup.iss").exists()
 
 
 def freeze(target: Path) -> None:
@@ -151,55 +170,77 @@ def freeze(target: Path) -> None:
         cx_freeze.setup(script_args=["build"], options={"build_exe": options})
 
 
-def build_app() -> None:
-    """Build the Windows app, its zip file and the installer."""
-    if not has_app():
-        print("Skip the app: not on Windows or no [tool.cxfreeze].")
+def build_win_app() -> None:
+    """Build the Windows app with its documentation, and zip it."""
+    if not has_win_app():
+        print("Skip the Windows app: not on Windows or no [tool.cxfreeze].")
         return
-    # Both folders are fixed in 'setup.iss'
-    app, installer = ROOT / "build", ROOT / "build-setup-x64"
-    remove(app, installer)
+    build, app = ROOT / "build", output_path() / "win-app"
+    remove(build, app)
     html = make_docs()
-    freeze(app)
+    for script in WIN_APP_SCRIPTS:
+        run(sys.executable, *script)
+    freeze(build)
     if html:
-        shutil.copytree(html, app / "docs")
-    if has_installer():
-        version = read_pyproject()["project"]["version"]
-        run(INNO_SETUP_EXE, f"/DMyAppVersion={version}", "setup.iss")
-        for path in installer.iterdir():
-            path.replace(output_path() / path.name)
-        remove(installer)
-    target = output_path() / "winnt"
-    remove(target)
-    shutil.move(app, target)
-    zip_folder(target, "-winnt")
+        shutil.copytree(html, build / "docs")
+    shutil.move(build, app)
+    zip_folder(app, "-win-app")
+
+
+def build_win_installer() -> None:
+    """Build the installer from the app in the output folder.
+
+    Raise :exc:`FileNotFoundError` if the app isn't built yet.
+    """
+    if not has_win_installer():
+        print("Skip the Windows installer: no Windows app or no 'setup.iss'.")
+        return
+    app = output_path() / "win-app"
+    if not app.is_dir():
+        raise FileNotFoundError(f"No app in {app}, build it with --win-app!")
+    version = read_pyproject()["project"]["version"]
+    run(
+        INNO_SETUP_EXE,
+        f"/DMyAppVersion={version}",
+        f"/DMyAppSourceDir={app}",
+        f"/O{output_path()}",
+        "setup.iss",
+    )
 
 
 # ============================================================================ #
 # Entry point
 
-STEPS = {"docs": build_docs, "source": build_source, "app": build_app}
-
 
 def main(argv: list[str] | None = None) -> int:
-    """Run the steps in their fixed order; return the exit code."""
-    parser = argparse.ArgumentParser(description="Build all packages.")
-    parser.add_argument(
-        "steps", nargs="*", metavar="STEP", help=", ".join(STEPS)
+    """Run the chosen steps in their fixed order; return the exit code."""
+    parser = argparse.ArgumentParser(
+        description="Build all packages, or only the chosen ones."
     )
-    chosen = parser.parse_args(argv).steps
-    if unknown := set(chosen) - set(STEPS):
-        parser.error(f"unknown step: {', '.join(sorted(unknown))}")
-    builds_app = not chosen or "app" in chosen
-    if builds_app and has_installer() and not shutil.which(INNO_SETUP_EXE):
+    for name, text in STEPS.items():
+        parser.add_argument(
+            f"--{name}", dest=name, action="store_true", help=text
+        )
+    flags = vars(parser.parse_args(argv))
+    steps = [name for name in STEPS if flags[name]] or list(STEPS)
+    if (
+        "win-installer" in steps
+        and has_win_installer()
+        and not shutil.which(INNO_SETUP_EXE)
+    ):
         parser.error(f"Inno Setup ({INNO_SETUP_EXE}) is not on $PATH")
     try:
-        if not chosen:
+        if len(steps) == len(STEPS):
             remove(output_path())
         output_path().mkdir(parents=True, exist_ok=True)
-        for name, step in STEPS.items():
-            if not chosen or name in chosen:
-                step()
+        if "docs" in steps:
+            build_docs()
+        if kinds := [name for name in ("sdist", "wheel") if name in steps]:
+            build_source(kinds)
+        if "win-app" in steps:
+            build_win_app()
+        if "win-installer" in steps:
+            build_win_installer()
     except (OSError, subprocess.CalledProcessError) as err:
         print(f"FAILED: {err}", file=sys.stderr)
         return 1

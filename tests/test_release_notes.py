@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parent.parent / "dev" / "release_notes.py"
+SCRIPT = Path(__file__).resolve().parent.parent / "dev/scripts/release_notes.py"
 CHANGELOG = """\
 # Changelog
 
@@ -64,6 +64,16 @@ def test_prerelease_without_unreleased_prints_nothing(tmp_path: Path) -> None:
     result = run(tmp_path, "1.1.0rc1", text)
     assert result.returncode == 0
     assert not result.stdout.strip()
+
+
+def test_default_is_the_changelog_of_the_project() -> None:
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), "0.1.0"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.stdout == "Initial release.\n"
 
 
 def test_unknown_version_returns_error(tmp_path: Path) -> None:

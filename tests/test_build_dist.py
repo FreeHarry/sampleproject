@@ -9,27 +9,37 @@ from typing import Any
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parent.parent / "dev" / "build_dist.py"
+SCRIPT = Path(__file__).resolve().parent.parent / "dev/scripts/build_dist.py"
 PYPROJECT = '[project]\nname = "demo"\nversion = "1.0"\n'
 OUTPUT = Path("dist", "demo-1.0")
 
 # ============================================================================ #
-# Fixtures
+# Fixtures and helpers
 
 
-@pytest.fixture
-def build_dist(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> ModuleType:
-    """Return a fresh copy of the script for a fictional project."""
+def load_script() -> ModuleType:
+    """Return a fresh copy of the script as module."""
     spec = importlib.util.spec_from_file_location("build_dist_script", SCRIPT)
     assert spec
     assert spec.loader
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    return module
+
+
+@pytest.fixture
+def build_dist(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> ModuleType:
+    """Return the script, set up for a fictional project."""
+    module = load_script()
     monkeypatch.setattr(module, "ROOT", tmp_path)
     monkeypatch.setattr(module, "IS_WINNT", False)
+    monkeypatch.setattr(module, "DOCS_SCRIPT", "docs/make.py")
+    monkeypatch.setattr(module, "DOCS_HTML", "docs/build/html")
+    monkeypatch.setattr(module, "WIN_APP_SCRIPTS", [["dev/fetch.py", "all"]])
+    monkeypatch.setattr(module, "FILES", {".": ["*.md"]})
+    monkeypatch.setattr(module, "ZIP_FILES", {})
     (tmp_path / "pyproject.toml").write_text(PYPROJECT, encoding="utf-8")
-    for name in ("CHANGELOG.md", "LICENSE.txt"):
-        (tmp_path / name).touch()
+    (tmp_path / "CHANGELOG.md").touch()
     return module
 
 
@@ -37,27 +47,35 @@ def build_dist(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> ModuleType:
 def calls(
     build_dist: ModuleType, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> list[str]:
-    """Fake all tools; return the names of those that ran."""
+    """Fake all tools; return the calls of those that ran."""
     names: list[str] = []
 
     def run(command: tuple[str | Path, ...], **_kwargs: object) -> None:
-        name = Path(command[0]).name
-        if Path(command[1]).name == "make.py":
-            name = "clean" if "clean" in command else "docs"
-        names.append(name)
-        if name == "docs":
+        program, *args = map(str, command)
+        if args[0].endswith(".py"):
+            program, *args = args
+        if program == "docs/make.py":
             html = tmp_path / "docs" / "build" / "html"
             html.mkdir(parents=True)
             (html / "index.html").touch()
-        elif name == "iscc":
-            assert "/DMyAppVersion=1.0" in command
-            assert (tmp_path / "build" / "docs" / "index.html").exists()
-            (tmp_path / "build-setup-x64").mkdir()
-            (tmp_path / "build-setup-x64" / "demo-setup-x64.exe").touch()
+        elif program == "uv":
+            assert args[-1] == str(tmp_path / OUTPUT)
+            args = args[2:-2]
+        elif program == "iscc":
+            assert args == [
+                "/DMyAppVersion=1.0",
+                f"/DMyAppSourceDir={tmp_path / OUTPUT / 'win-app'}",
+                f"/O{tmp_path / OUTPUT}",
+                "setup.iss",
+            ]
+            args = []
+        names.append(" ".join([program, *args]))
 
     def freeze(options: dict[str, dict[str, Any]], **_kwargs: object) -> None:
         names.append("freeze")
         assert Path.cwd() == tmp_path
+        [(source, target)] = options["build_exe"]["include_files"]
+        assert (source.name, target) == ("CHANGELOG.md", Path("CHANGELOG.md"))
         Path(options["build_exe"]["build_exe"]).mkdir()
 
     monkeypatch.setattr(subprocess, "run", run)
@@ -95,44 +113,74 @@ def test_builds_everything_in_order(
     old.parent.mkdir(parents=True)
     old.touch()
     assert build_dist.main([]) == 0
-    assert calls == ["clean", "docs", "uv", "freeze", "iscc"]
+    assert calls == [
+        "docs/make.py",
+        "uv",
+        "dev/fetch.py all",
+        "freeze",
+        "iscc",
+    ]
     assert {path.name for path in (tmp_path / OUTPUT).iterdir()} == {
         "demo-1.0-docs.zip",
-        "demo-1.0-winnt.zip",
-        "demo-setup-x64.exe",
-        "winnt",
+        "demo-1.0-win-app.zip",
+        "win-app",
     }
-    assert (tmp_path / OUTPUT / "winnt" / "docs" / "index.html").exists()
+    assert (tmp_path / OUTPUT / "win-app" / "docs" / "index.html").exists()
     assert not (tmp_path / "build").exists()
-    assert not (tmp_path / "build-setup-x64").exists()
 
 
-def test_skips_missing_docs_and_app(
-    build_dist: ModuleType, calls: list[str]
-) -> None:
+def test_skips_missing_parts(build_dist: ModuleType, calls: list[str]) -> None:
     assert build_dist.main([]) == 0
     assert calls == ["uv"]
 
 
 @pytest.mark.usefixtures("app")
-def test_skips_the_app_outside_windows(
+def test_skips_app_and_installer_outside_windows(
     build_dist: ModuleType, calls: list[str], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(build_dist, "IS_WINNT", False)
     monkeypatch.setattr(shutil, "which", lambda _name: None)
-    assert build_dist.main(["app"]) == 0
+    assert build_dist.main(["--win-app", "--win-installer"]) == 0
     assert calls == []
 
 
-def test_single_step_keeps_other_packages(
-    build_dist: ModuleType, calls: list[str], tmp_path: Path
+@pytest.mark.usefixtures("app")
+@pytest.mark.parametrize(
+    ("flags", "expected"),
+    [
+        (["--docs"], ["docs/make.py"]),
+        (["--sdist"], ["uv --sdist"]),
+        (["--wheel"], ["uv --wheel"]),
+        (["--wheel", "--sdist"], ["uv"]),
+        (["--win-app"], ["docs/make.py", "dev/fetch.py all", "freeze"]),
+        (["--win-installer"], ["iscc"]),
+    ],
+)
+def test_flags_run_single_steps(
+    build_dist: ModuleType,
+    calls: list[str],
+    tmp_path: Path,
+    flags: list[str],
+    expected: list[str],
 ) -> None:
     old = tmp_path / OUTPUT / "old.txt"
+    (tmp_path / OUTPUT / "win-app").mkdir(parents=True)
+    old.touch()
+    assert build_dist.main(flags) == 0
+    assert calls == expected
+    assert old.exists()
+
+
+def test_removes_old_docs_before_the_build(
+    build_dist: ModuleType, calls: list[str], tmp_path: Path
+) -> None:
+    old = tmp_path / "docs" / "build" / "html" / "old.html"
     old.parent.mkdir(parents=True)
     old.touch()
-    assert build_dist.main(["source"]) == 0
-    assert calls == ["uv"]
-    assert old.exists()
+    (tmp_path / "docs" / "make.py").touch()
+    assert build_dist.main(["--docs"]) == 0
+    assert calls == ["docs/make.py"]
+    assert not old.exists()
 
 
 # ============================================================================ #
@@ -154,10 +202,15 @@ def test_missing_inno_setup_is_found_before_the_build(
     assert not (tmp_path / OUTPUT).exists()
 
 
-def test_unknown_step_is_a_usage_error(build_dist: ModuleType) -> None:
-    with pytest.raises(SystemExit) as error:
-        build_dist.main(["demo"])
-    assert error.value.code == 2
+@pytest.mark.usefixtures("app")
+def test_installer_needs_the_app(
+    build_dist: ModuleType,
+    calls: list[str],
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    assert build_dist.main(["--win-installer"]) == 1
+    assert calls == []
+    assert "--win-app" in capsys.readouterr().err
 
 
 def test_failing_tool_stops_the_build(
