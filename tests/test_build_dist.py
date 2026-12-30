@@ -140,7 +140,8 @@ def test_skips_app_and_installer_outside_windows(
 ) -> None:
     monkeypatch.setattr(build_dist, "IS_WINNT", False)
     monkeypatch.setattr(shutil, "which", lambda _name: None)
-    assert build_dist.main(["--win-app", "--win-installer"]) == 0
+    flags = ["--win-app", "--win-zip", "--win-installer"]
+    assert build_dist.main(flags) == 0
     assert calls == []
 
 
@@ -153,7 +154,9 @@ def test_skips_app_and_installer_outside_windows(
         (["--wheel"], ["uv --wheel"]),
         (["--wheel", "--sdist"], ["uv"]),
         (["--win-app"], ["docs/make.py", "dev/fetch.py all", "freeze"]),
+        (["--win-zip"], []),
         (["--win-installer"], ["iscc"]),
+        (["--win-installer", "--no-docs"], ["iscc"]),
     ],
 )
 def test_flags_run_single_steps(
@@ -169,6 +172,48 @@ def test_flags_run_single_steps(
     assert build_dist.main(flags) == 0
     assert calls == expected
     assert old.exists()
+
+
+@pytest.mark.usefixtures("app")
+@pytest.mark.parametrize(
+    ("flags", "expected"),
+    [
+        (["--win-app"], {"win-app"}),
+        (["--win-app", "--win-zip"], {"win-app", "demo-1.0-win-app.zip"}),
+    ],
+)
+@pytest.mark.usefixtures("calls")
+def test_app_is_only_zipped_on_request(
+    build_dist: ModuleType,
+    tmp_path: Path,
+    flags: list[str],
+    expected: set[str],
+) -> None:
+    assert build_dist.main(flags) == 0
+    assert {path.name for path in (tmp_path / OUTPUT).iterdir()} == expected
+
+
+@pytest.mark.usefixtures("app")
+def test_negated_flags_leave_steps_out(
+    build_dist: ModuleType,
+    calls: list[str],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Inno Setup isn't needed without the installer
+    monkeypatch.setattr(shutil, "which", lambda _name: None)
+    old = tmp_path / OUTPUT / "old.txt"
+    old.parent.mkdir(parents=True)
+    old.touch()
+    flags = ["--no-docs", "--no-wheel", "--no-win-installer"]
+    assert build_dist.main(flags) == 0
+    # The app gets its documentation in any case
+    assert calls == ["uv --sdist", "docs/make.py", "dev/fetch.py all", "freeze"]
+    assert {path.name for path in (tmp_path / OUTPUT).iterdir()} == {
+        "demo-1.0-win-app.zip",
+        "old.txt",
+        "win-app",
+    }
 
 
 def test_removes_old_docs_before_the_build(
@@ -202,13 +247,23 @@ def test_missing_inno_setup_is_found_before_the_build(
     assert not (tmp_path / OUTPUT).exists()
 
 
+def test_leaving_out_all_steps_is_a_usage_error(
+    build_dist: ModuleType,
+) -> None:
+    with pytest.raises(SystemExit) as error:
+        build_dist.main([f"--no-{name}" for name in build_dist.STEPS])
+    assert error.value.code == 2
+
+
 @pytest.mark.usefixtures("app")
-def test_installer_needs_the_app(
+@pytest.mark.parametrize("flag", ["--win-zip", "--win-installer"])
+def test_zip_and_installer_need_the_app(
     build_dist: ModuleType,
     calls: list[str],
     capsys: pytest.CaptureFixture[str],
+    flag: str,
 ) -> None:
-    assert build_dist.main(["--win-installer"]) == 1
+    assert build_dist.main([flag]) == 1
     assert calls == []
     assert "--win-app" in capsys.readouterr().err
 

@@ -2,9 +2,9 @@
 """Build all packages into ``dist/<name>-<version>``.
 
 Run ``uv run dev/scripts/build_dist.py``; flags such as ``--docs`` run single
-steps, ``--help`` lists them. Missing parts are skipped, app and installer also
-outside Windows. Stops at the first error. Exit code 0 = no error. Options of
-the tools are in ``pyproject.toml``.
+steps, such as ``--no-docs`` leave them out, ``--help`` lists them all. Missing
+parts are skipped, the Windows ones also on other platforms. Stops at the first
+error. Exit code 0 = no error. Options of the tools are in ``pyproject.toml``.
 """
 
 import argparse
@@ -43,8 +43,9 @@ STEPS = {
     "docs": "zip the documentation",
     "sdist": "build the source distribution",
     "wheel": "build the wheel",
-    "win-app": "build the Windows app with cx_Freeze",
-    "win-installer": "build its installer from the app built last",
+    "win-app": "build the folder of the Windows app with cx_Freeze",
+    "win-zip": "zip the app built last",
+    "win-installer": "build the installer from the app built last",
 }
 
 # ============================================================================ #
@@ -171,7 +172,7 @@ def freeze(target: Path) -> None:
 
 
 def build_win_app() -> None:
-    """Build the Windows app with its documentation, and zip it."""
+    """Build the folder of the Windows app with its documentation."""
     if not has_win_app():
         print("Skip the Windows app: not on Windows or no [tool.cxfreeze].")
         return
@@ -184,20 +185,33 @@ def build_win_app() -> None:
     if html:
         shutil.copytree(html, build / "docs")
     shutil.move(build, app)
-    zip_folder(app, "-win-app")
 
 
-def build_win_installer() -> None:
-    """Build the installer from the app in the output folder.
+def find_win_app() -> Path:
+    """Return the folder of the app built last.
 
     Raise :exc:`FileNotFoundError` if the app isn't built yet.
     """
-    if not has_win_installer():
-        print("Skip the Windows installer: no Windows app or no 'setup.iss'.")
-        return
     app = output_path() / "win-app"
     if not app.is_dir():
         raise FileNotFoundError(f"No app in {app}, build it with --win-app!")
+    return app
+
+
+def build_win_zip() -> None:
+    """Zip the app built last."""
+    if not has_win_app():
+        print("Skip the zip file of the Windows app: no Windows app.")
+        return
+    zip_folder(find_win_app(), "-win-app")
+
+
+def build_win_installer() -> None:
+    """Build the installer from the app built last."""
+    if not has_win_installer():
+        print("Skip the Windows installer: no Windows app or no 'setup.iss'.")
+        return
+    app = find_win_app()
     version = read_pyproject()["project"]["version"]
     run(
         INNO_SETUP_EXE,
@@ -215,14 +229,21 @@ def build_win_installer() -> None:
 def main(argv: list[str] | None = None) -> int:
     """Run the chosen steps in their fixed order; return the exit code."""
     parser = argparse.ArgumentParser(
-        description="Build all packages, or only the chosen ones."
+        description="Build all packages or the chosen ones; --no-... omits one."
     )
     for name, text in STEPS.items():
         parser.add_argument(
-            f"--{name}", dest=name, action="store_true", help=text
+            f"--{name}",
+            dest=name,
+            action=argparse.BooleanOptionalAction,
+            help=text,
         )
     flags = vars(parser.parse_args(argv))
-    steps = [name for name in STEPS if flags[name]] or list(STEPS)
+    steps = [name for name in STEPS if flags[name]]
+    if not steps:
+        steps = [name for name in STEPS if flags[name] is None]
+    if not steps:
+        parser.error("nothing to build")
     if (
         "win-installer" in steps
         and has_win_installer()
@@ -239,6 +260,8 @@ def main(argv: list[str] | None = None) -> int:
             build_source(kinds)
         if "win-app" in steps:
             build_win_app()
+        if "win-zip" in steps:
+            build_win_zip()
         if "win-installer" in steps:
             build_win_installer()
     except (OSError, subprocess.CalledProcessError) as err:

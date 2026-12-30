@@ -56,7 +56,8 @@ git config core.hooksPath dev/githooks   # run the gate before each commit
 | Single test | `uv run pytest tests/test_x.py::test_y` |
 | Bump version | `uv version --bump patch\|minor\|major` |
 | Build all packages into `dist/` | `uv run dev/scripts/build_dist.py` |
-| Build single packages | `uv run dev/scripts/build_dist.py --docs --sdist --wheel --win-app --win-installer` |
+| Build single packages | `uv run dev/scripts/build_dist.py --docs --sdist --wheel --win-app --win-zip --win-installer` |
+| Leave packages out | `uv run dev/scripts/build_dist.py --no-docs`, likewise for the others |
 
 `build_dist.py` zips the documentation, builds sdist and wheel and, on Windows,
 the app with cx_Freeze and its installer with Inno Setup. Missing parts are
