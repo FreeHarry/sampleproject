@@ -62,12 +62,7 @@ def calls(
             assert args[-1] == str(tmp_path / OUTPUT)
             args = args[2:-2]
         elif program == "iscc":
-            assert args == [
-                "/DMyAppVersion=1.0",
-                f"/DMyAppSourceDir={tmp_path / OUTPUT / 'win-app'}",
-                f"/O{tmp_path / OUTPUT}",
-                "setup.iss",
-            ]
+            assert args == ["setup.iss"]
             args = []
         names.append(" ".join([program, *args]))
 

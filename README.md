@@ -66,17 +66,29 @@ run before freezing, data files. An app needs:
 
 - `cx-freeze>=8.7 ; sys_platform == 'win32'` in the group `dev`.
 - `[tool.cxfreeze]` in `pyproject.toml` with the executables and options.
-- For the installer: `iscc` on `PATH` and a `setup.iss` that accepts the version
-  and the folder of the app; the script also sets the output folder. Name
-  the installer `<name>-<version>-win-installer`:
+- For the installer: `iscc` on `PATH` and a `setup.iss` that finds the version
+  and the folders itself, so that it also compiles in Inno Setup:
 
 ```text
-#ifndef MyAppVersion
-  #define MyAppVersion "0.0.0"
+; Settings of this project
+#define MyAppName "SampleProject"
+#define MyAppExeName "sampleproject.exe"
+
+; Derived from 'pyproject.toml' and the folders of 'dev/scripts/build_dist.py'
+#define MyAppVersion StringChange(ReadIni(AddBackslash(SourcePath) + "pyproject.toml", "project", "version"), '"', '')
+#define MyAppOutputDir AddBackslash(SourcePath) + "dist\" + LowerCase(MyAppName) + "-" + MyAppVersion
+#define MyAppSourceDir MyAppOutputDir + "\win-app"
+#if !FileExists(MyAppSourceDir + "\" + MyAppExeName)
+  #error No app of this version, run dev/scripts/build_dist.py --win-app
 #endif
-#ifndef MyAppSourceDir
-  #define MyAppSourceDir "build"
-#endif
+
+[Setup]
+AppName={#MyAppName}
+AppVersion={#MyAppVersion}
+OutputDir={#MyAppOutputDir}
+OutputBaseFilename={#LowerCase(MyAppName)}-{#MyAppVersion}-win-installer
+; Must be numeric, but MyAppVersion can be '2.9.0rc1': use the exe's file version
+VersionInfoVersion={#GetVersionNumbersString(MyAppSourceDir + "\" + MyAppExeName)}
 ```
 
 The gate requires test coverage >= 85 %. Project metadata, including the

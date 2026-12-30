@@ -208,19 +208,16 @@ def build_win_zip() -> None:
 
 
 def build_win_installer() -> None:
-    """Build the installer from the app built last."""
+    """Build the installer from the app built last.
+
+    ``setup.iss`` gets no arguments, so that it also compiles in Inno Setup: it
+    reads the version from ``pyproject.toml`` and must use the same folders.
+    """
     if not has_win_installer():
         print("Skip the Windows installer: no Windows app or no 'setup.iss'.")
         return
-    app = find_win_app()
-    version = read_pyproject()["project"]["version"]
-    run(
-        INNO_SETUP_EXE,
-        f"/DMyAppVersion={version}",
-        f"/DMyAppSourceDir={app}",
-        f"/O{output_path()}",
-        "setup.iss",
-    )
+    find_win_app()
+    run(INNO_SETUP_EXE, "setup.iss")
 
 
 # ============================================================================ #
