@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Removed
+- `align`: rule for moving the scripts from `dev/` to `dev/scripts/`.
+
 ## [0.6.0] - 2026-12-31
 
 ### Added
