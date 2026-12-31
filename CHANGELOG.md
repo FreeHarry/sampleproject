@@ -2,13 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [0.6.0] - 2026-12-31
 
 ### Added
 - CI on Windows, Linux and macOS: nightly, by hand and before each release.
 
 ### Changed
 - Scripts moved from `dev/` to `dev/scripts/`; `align` moves them too.
+- `align` keeps the target's build command and additional tables.
 
 ## [0.5.1] - 2026-12-29
 

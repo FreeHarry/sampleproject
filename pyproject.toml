@@ -4,7 +4,7 @@ requires = ["uv_build>=0.14.0,<0.15"]
 
 [project]
 name = "sampleproject"
-version = "0.5.1"
+version = "0.6.0"
 description = "Description"
 authors = [{name = "Harald Hanöfner"}]
 classifiers = [
