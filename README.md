@@ -36,7 +36,7 @@ uv run sampleproject [-h] [--version] [-v]   # from a checkout
 | `tests/` | pytest tests |
 | `docs/` | Project documentation |
 | `dev/` | Style guide, spec, hooks |
-| `dev/scripts/` | Gate, build and release notes scripts, own scripts of the project |
+| `dev/scripts/` | Gate and release notes scripts, own scripts of the project |
 | `.claude/` | Claude settings and skills |
 | `.github/` | Workflows for tests and GitHub releases |
 
@@ -55,41 +55,7 @@ git config core.hooksPath dev/githooks   # run the gate before each commit
 | Apply format and lint fixes | `uv run dev/scripts/check.py --fix` |
 | Single test | `uv run pytest tests/test_x.py::test_y` |
 | Bump version | `uv version --bump patch\|minor\|major` |
-| Build all packages into `dist/` | `uv run dev/scripts/build_dist.py` |
-| Build single packages | `uv run dev/scripts/build_dist.py --sdist --wheel`; `--help` lists all flags |
-| Leave packages out | `uv run dev/scripts/build_dist.py --no-docs`, likewise for the others |
-
-`build_dist.py` zips the documentation, builds sdist and wheel and, on Windows,
-the app with cx_Freeze and its installer with Inno Setup. Missing parts are
-skipped. Adapt only the settings at its top: documentation script, scripts to
-run before freezing, data files. An app needs:
-
-- `cx-freeze>=8.7 ; sys_platform == 'win32'` in the group `dev`.
-- `[tool.cxfreeze]` in `pyproject.toml` with the executables and options.
-- For the installer: `iscc` on `PATH` and a `setup.iss` that finds the version
-  and the folders itself, so that it also compiles in Inno Setup:
-
-```text
-; Settings of this project
-#define MyAppName "SampleProject"
-#define MyAppExeName "sampleproject.exe"
-
-; Derived from 'pyproject.toml' and the folders of 'dev/scripts/build_dist.py'
-#define MyAppVersion StringChange(ReadIni(AddBackslash(SourcePath) + "pyproject.toml", "project", "version"), '"', '')
-#define MyAppOutputDir AddBackslash(SourcePath) + "dist\" + LowerCase(MyAppName) + "-" + MyAppVersion
-#define MyAppSourceDir MyAppOutputDir + "\win-app"
-#if !FileExists(MyAppSourceDir + "\" + MyAppExeName)
-  #error No app of this version, run dev/scripts/build_dist.py --win-app
-#endif
-
-[Setup]
-AppName={#MyAppName}
-AppVersion={#MyAppVersion}
-OutputDir={#MyAppOutputDir}
-OutputBaseFilename={#LowerCase(MyAppName)}-{#MyAppVersion}-win-installer
-; Must be numeric, but MyAppVersion can be '2.9.0rc1': use the exe's file version
-VersionInfoVersion={#GetVersionNumbersString(MyAppSourceDir + "\" + MyAppExeName)}
-```
+| Build sdist and wheel into `dist/` | `uv build` |
 
 The gate requires test coverage >= 85 %. Project metadata, including the
 version, lives only in `pyproject.toml`.

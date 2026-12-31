@@ -61,7 +61,6 @@ source-exclude = [
   ".env.*",
   "*.pem",
   "/docs/build",
-  "/tests/test_build_dist.py",
   "/tests/test_post_edit.py",
   "/tests/test_release_notes.py",
 ]

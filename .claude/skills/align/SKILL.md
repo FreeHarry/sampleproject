@@ -31,13 +31,11 @@ URL → clone it into the scratchpad. Never commit; never touch `<ref>`.
   `dev/scripts/release_notes.py`.
 - Optional, GitHub CI: `.github/workflows/nightly.yml`; adapt `ci.yml`: keep
   the target's systems, setup steps and extra jobs.
-- Adapt: `dev/scripts/build_dist.py`, `tests/test_build_dist.py`. Keep the
-  target's settings at the top and the tests of them; the rest equals the
-  reference.
-- Merge: `CLAUDE.md` (Commands, Rules; keep the target's own sections),
-  `pyproject.toml` (`[tool.*]`, groups `lint` and `test`; coverage `source` =
-  own package), `.gitignore` entries, `.python-version`, `CHANGELOG.md`
-  format (an empty `[Unreleased]` section differs: delete it).
+- Merge: `CLAUDE.md` (Commands, Rules; keep the target's build command and own
+  sections), `pyproject.toml` (`[tool.*]`, groups `lint` and `test`; coverage
+  `source` = own package; keep tables that `<ref>` lacks), `.gitignore` entries,
+  `.python-version`, `CHANGELOG.md` format (an empty `[Unreleased]` section
+  differs: delete it).
 - Never copy or merge from `<ref>`: `src/`, other `tests/`, `[project]`,
   README and TODO content.
 - Conform: audit all target code and layout, `src/` and `tests/` included,
@@ -47,13 +45,13 @@ URL → clone it into the scratchpad. Never commit; never touch `<ref>`.
 
 ## Steps
 
-1. Classify each Copy, Adapt, Merge and Optional item: identical, missing or
-   differs. Skip identical ones silently.
+1. Classify each Copy, Merge and Optional item: identical, missing or differs.
+   Skip identical ones silently.
 2. A difference explained in the target's `CLAUDE.md` is intended: skip it.
 3. Nothing left → report "aligned" and stop.
 4. Files: multi-select `AskUserQuestion`, one option per differing file,
    4 per question. Checked = take the reference version; for Merge
-   and Adapt files only the parts the reference owns, named in the label, e.g.
+   files only the parts the reference owns, named in the label, e.g.
    "pyproject.toml (tool sections only)". Description: one-line diff
    summary.
 5. Per unchecked file: multi-select its single changes, one option per hunk

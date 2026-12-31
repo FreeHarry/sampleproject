@@ -5,7 +5,6 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
-- `build_dist.py` builds docs, sdist, wheel, Windows app and installer.
 - CI on Windows, Linux and macOS: nightly, by hand and before each release.
 
 ### Changed
