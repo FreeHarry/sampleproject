@@ -39,8 +39,8 @@ Rules ruff and ty cannot enforce. Line length 80 (ruff).
 6. Class docstring: what an instance is. `__init__` docstring: parameters
    and exceptions, only if they need explaining.
 7. Document public constants that callers use (flags, events, settings) with
-   a `#:` comment directly above, which Sphinx autodoc reads, if name and
-   value don't say enough; use plain `#` for internal constants.
+   a `#:` comment directly above; Sphinx lists no others. Use plain `#` for
+   internal constants.
 
 ## Comments
 
