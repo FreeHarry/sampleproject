@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [0.6.3] - 2027-01-01
 
 ### Changed
 - Style guide: all public constants that callers use need a `#:` comment.
