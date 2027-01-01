@@ -48,7 +48,7 @@ def read_version(projdir: Path) -> str:
 VERSION = read_version(PROJDIR)
 BUILD = str(int(INITFILE.stat().st_mtime))
 
-# All metadata in one map, e.g. for about dialogs.
+#: All metadata in one map, e.g. for about dialogs.
 PKG_INFO = {
     "name": PKGNAME,
     "title": TITLE,

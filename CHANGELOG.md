@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- Style guide: `#:` comments for public constants, read by Sphinx autodoc.
+
 ## [0.6.1] - 2026-12-31
 
 ### Removed
